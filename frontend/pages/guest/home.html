@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased font-['Inter']">
+
+    <div id="header"></div>
+
+    <section class="relative h-[650px] flex items-center justify-center pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                alt="StayHub Resort" class="w-full h-full object-cover">
+
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-4 max-w-6xl w-full">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Khám Phá Điểm Đến Hoàn Hảo Của Bạn
+            </h1>
+
+            <p class="text-xl mb-12 text-gray-200">
+                Hơn 10,000+ khách sạn & homestay đang chờ bạn trên khắp Việt Nam
+            </p>
+
+            <!-- Search Box -->
+            <div class="bg-white rounded-2xl shadow-2xl py-2 px-4 text-gray-800 mx-auto w-full max-w-6xl">
+
+                <form action="../guest/booking.html" method="GET"
+                    class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] items-center gap-2">
+
+                    <!-- Địa điểm -->
+                    <div class="text-left px-5 py-2 border-r border-gray-200">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">
+                            Địa điểm
+                        </label>
+
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+
+                            <input type="text" placeholder="Bạn muốn đi đâu?"
+                                class="w-full border-none outline-none text-sm font-semibold placeholder:text-gray-400">
+                        </div>
+                    </div>
+
+                    <!-- Nhận phòng -->
+                    <div class="text-left px-5 py-2 border-r border-gray-200">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">
+                            Nhận phòng
+                        </label>
+
+                        <div class="flex items-center gap-2">
+                            <i class="far fa-calendar text-[#0d9488]"></i>
+
+                            <input type="date"
+                                class="w-full border-none outline-none text-sm font-semibold text-gray-600">
+                        </div>
+                    </div>
+
+                    <!-- Trả phòng -->
+                    <div class="text-left px-5 py-2 border-r border-gray-200">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">
+                            Trả phòng
+                        </label>
+
+                        <div class="flex items-center gap-2">
+                            <i class="far fa-calendar-check text-[#0d9488]"></i>
+
+                            <input type="date"
+                                class="w-full border-none outline-none text-sm font-semibold text-gray-600">
+                        </div>
+                    </div>
+
+                    <!-- Số khách -->
+                    <div class="flex items-center gap-4 px-5 py-2 min-w-[240px]">
+
+                        <div class="text-left w-full">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">
+                                Số khách
+                            </label>
+
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-user-friends text-[#0d9488]"></i>
+
+                                <select
+                                    class="w-full pr-10 border-none outline-none text-sm font-semibold bg-transparent cursor-pointer">
+
+                                    <option>1 khách</option>
+                                    <option selected>2 khách</option>
+                                    <option>3 khách</option>
+                                    <option>4 khách</option>
+                                    <option>5+ khách</option>
+
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Button -->
+                        <button type="submit"
+                            class="bg-[#0d9488] text-white w-16 h-16 rounded-2xl flex items-center justify-center hover:bg-teal-700 transition duration-300 shadow-lg shadow-teal-200 shrink-0">
+
+                            <i class="fas fa-search text-xl"></i>
+
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 bg-white border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 grid grid-cols-3 gap-8 text-center divide-x divide-gray-200">
+            <div>
+                <h3 class="text-3xl font-extrabold text-[#0d9488]">10K+</h3>
+                <p class="text-sm font-medium text-gray-500 mt-1">Chỗ ở</p>
+            </div>
+            <div>
+                <h3 class="text-3xl font-extrabold text-[#0d9488]">50+</h3>
+                <p class="text-sm font-medium text-gray-500 mt-1">Thành phố</p>
+            </div>
+            <div>
+                <h3 class="text-3xl font-extrabold text-[#0d9488]">100K+</h3>
+                <p class="text-sm font-medium text-gray-500 mt-1">Khách hàng</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <span class="text-[#0d9488] font-bold tracking-widest uppercase text-sm">
+                        Khám phá
+                    </span>
+
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
+                        Điểm Đến Phổ Biến
+                    </h2>
+                </div>
+
+                <button id="showAllBtn" class="text-[#0d9488] font-semibold hover:underline hidden sm:block">
+                    Xem tất cả
+                    <i class="fas fa-arrow-right ml-1 text-sm"></i>
+                </button>
+            </div>
+
+            <div class="swiper destinationSwiper">
+
+                <div id="destinationWrapper" class="swiper-wrapper">
+
+                    <!-- Đà Nẵng -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://queenbus.com.vn/wp-content/uploads/2025/10/Du-lich-Da-Nang-vao-mua-dep-nhat-%E2%80%93-thoi-diem-ly-tuong-kham-pha-thanh-pho-bien.png"
+                                    alt="Đà Nẵng"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Đà Nẵng
+                            </h3>
+
+                            <p class="text-sm text-gray-500">450+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Hội An -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbgzk-7k3Nau-EqpfWUoNnpwicGS8hjIQGUQ&s"
+                                    alt="Hội An"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Hội An
+                            </h3>
+
+                            <p class="text-sm text-gray-500">320+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- HCM -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://image.plo.vn/Uploaded/2026/awvbpciv/2025_04_13/tphcm-50-nam-vuon-minh-but-pha-9771-9873.jpg"
+                                    alt="TP HCM"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                TP. Hồ Chí Minh
+                            </h3>
+
+                            <p class="text-sm text-gray-500">680+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Đà Lạt -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe3ZDh6_bJ_8EJSxh3X9ldpedTUd4Zz5P9yg&s"
+                                    alt="Đà Lạt"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Đà Lạt
+                            </h3>
+
+                            <p class="text-sm text-gray-500">280+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Nha Trang -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80"
+                                    alt="Nha Trang"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Nha Trang
+                            </h3>
+
+                            <p class="text-sm text-gray-500">275+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Vũng Tàu -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=400&q=80"
+                                    alt="Vũng Tàu"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Vũng Tàu
+                            </h3>
+
+                            <p class="text-sm text-gray-500">190+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Huế -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=400&q=80"
+                                    alt="Huế"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Huế
+                            </h3>
+
+                            <p class="text-sm text-gray-500">145+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Sa Pa -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=400&q=80"
+                                    alt="Sa Pa"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Sa Pa
+                            </h3>
+
+                            <p class="text-sm text-gray-500">120+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Cần Thơ -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80"
+                                    alt="Cần Thơ"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Cần Thơ
+                            </h3>
+
+                            <p class="text-sm text-gray-500">160+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                    <!-- Mộc Châu -->
+                    <div class="swiper-slide">
+                        <div class="group cursor-pointer">
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-xl mb-3 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=400&q=80"
+                                    alt="Mộc Châu"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+
+                            <h3 class="font-bold text-lg text-gray-900 group-hover:text-[#0d9488] transition">
+                                Mộc Châu
+                            </h3>
+
+                            <p class="text-sm text-gray-500">95+ chỗ ở</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="swiper-button-next text-[#0d9488]"></div>
+                <div class="swiper-button-prev text-[#0d9488]"></div>
+
+            </div>
+
+            <button id="showAllBtnMobile" class="text-[#0d9488] font-semibold mt-6 block text-center sm:hidden w-full">
+                Xem tất cả
+                <i class="fas fa-arrow-right ml-1"></i>
+            </button>
+
+        </div>
+    </section>
+
+    <section class="pt-2 pb-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <span class="text-[#0d9488] font-bold tracking-widest uppercase text-sm">Nổi bật</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Chỗ Ở Được Yêu Thích Nhất</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Khám phá những chỗ ở được đánh giá cao nhất từ cộng đồng du
+                    khách</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group cursor-pointer relative">
+                    <div class="h-60 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Villa"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Villa</div>
+                        <div
+                            class="absolute bottom-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-lg">
+                            -15%</div>
+                        <button
+                            class="absolute top-4 right-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition shadow-sm">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 leading-tight mb-2">Villa Biển Đà Nẵng - View Toàn
+                            Cảnh</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 gap-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                                Sơn Trà, Đà Nẵng</span>
+                            <span class="flex items-center gap-1 text-gray-700 font-medium"><i
+                                    class="fas fa-star text-yellow-400"></i> 4.9 <span
+                                    class="text-gray-400 font-normal text-xs">(128 đánh giá)</span></span>
+                        </div>
+                        <div class="flex justify-between items-end pt-4 border-t border-gray-100">
+                            <div>
+                                <div class="text-xl font-bold text-[#0d9488]">1.200.000 ₫</div>
+                                <div class="text-xs text-gray-400 mt-0.5">/đêm</div>
+                            </div>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">Tối đa 6 khách</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group cursor-pointer relative">
+                    <div class="h-60 bg-gray-200 relative overflow-hidden">
+                        <img src="https://sakos.vn/wp-content/uploads/2023/04/image_tiz1614827333-1.jpg" alt="Homestay"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Homestay</div>
+                        <button
+                            class="absolute top-4 right-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition shadow-sm">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 leading-tight mb-2">Homestay Phố Cổ Hội An - Giữa
+                            Lòng Di Sản</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 gap-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                                Phố Cổ, Hội An</span>
+                            <span class="flex items-center gap-1 text-gray-700 font-medium"><i
+                                    class="fas fa-star text-yellow-400"></i> 4.8 <span
+                                    class="text-gray-400 font-normal text-xs">(256 đánh giá)</span></span>
+                        </div>
+                        <div class="flex justify-between items-end pt-4 border-t border-gray-100">
+                            <div>
+                                <div class="text-xl font-bold text-[#0d9488]">650.000 ₫</div>
+                                <div class="text-xs text-gray-400 mt-0.5">/đêm</div>
+                            </div>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">Tối đa 4 khách</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group cursor-pointer relative">
+                    <div class="h-60 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Penthouse"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Penthouse</div>
+                        <div
+                            class="absolute bottom-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-lg">
+                            -10%</div>
+                        <button
+                            class="absolute top-4 right-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition shadow-sm">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 leading-tight mb-2">Penthouse Sài Gòn - Tầng Thượng
+                            Sang Trọng</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 gap-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                                Quận 1, TP. Hồ Chí Minh</span>
+                            <span class="flex items-center gap-1 text-gray-700 font-medium"><i
+                                    class="fas fa-star text-yellow-400"></i> 4.7 <span
+                                    class="text-gray-400 font-normal text-xs">(89 đánh giá)</span></span>
+                        </div>
+                        <div class="flex justify-between items-end pt-4 border-t border-gray-100">
+                            <div>
+                                <div class="text-xl font-bold text-[#0d9488]">2.800.000 ₫</div>
+                                <div class="text-xs text-gray-400 mt-0.5">/đêm</div>
+                            </div>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">Tối đa 4 khách</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group cursor-pointer relative">
+                    <div class="h-60 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Bungalow"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Bungalow</div>
+                        <button
+                            class="absolute top-4 right-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition shadow-sm">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 leading-tight mb-2">Bungalow Rừng Nhiệt Đới Đà Lạt
+                        </h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 gap-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                                Đà Lạt, Lâm Đồng</span>
+                            <span class="flex items-center gap-1 text-gray-700 font-medium"><i
+                                    class="fas fa-star text-yellow-400"></i> 4.9 <span
+                                    class="text-gray-400 font-normal text-xs">(312 đánh giá)</span></span>
+                        </div>
+                        <div class="flex justify-between items-end pt-4 border-t border-gray-100">
+                            <div>
+                                <div class="text-xl font-bold text-[#0d9488]">850.000 ₫</div>
+                                <div class="text-xs text-gray-400 mt-0.5">/đêm</div>
+                            </div>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">Tối đa 2 khách</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group cursor-pointer relative">
+                    <div class="h-60 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Resort"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Resort</div>
+                        <div
+                            class="absolute bottom-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-lg">
+                            -20%</div>
+                        <button
+                            class="absolute top-4 right-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition shadow-sm">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 leading-tight mb-2">Resort 5 Sao Phú Quốc - Bãi Biển
+                            Riêng</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 gap-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                                Phú Quốc, Kiên Giang</span>
+                            <span class="flex items-center gap-1 text-gray-700 font-medium"><i
+                                    class="fas fa-star text-yellow-400"></i> 4.8 <span
+                                    class="text-gray-400 font-normal text-xs">(167 đánh giá)</span></span>
+                        </div>
+                        <div class="flex justify-between items-end pt-4 border-t border-gray-100">
+                            <div>
+                                <div class="text-xl font-bold text-[#0d9488]">3.500.000 ₫</div>
+                                <div class="text-xs text-gray-400 mt-0.5">/đêm</div>
+                            </div>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">Tối đa 8 khách</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group cursor-pointer relative">
+                    <div class="h-60 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Căn hộ"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                            Căn hộ</div>
+                        <button
+                            class="absolute top-4 right-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition shadow-sm">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 leading-tight mb-2">Căn Hộ View Biển Nha Trang</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 gap-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                                Nha Trang, Khánh Hòa</span>
+                            <span class="flex items-center gap-1 text-gray-700 font-medium"><i
+                                    class="fas fa-star text-yellow-400"></i> 4.6 <span
+                                    class="text-gray-400 font-normal text-xs">(203 đánh giá)</span></span>
+                        </div>
+                        <div class="flex justify-between items-end pt-4 border-t border-gray-100">
+                            <div>
+                                <div class="text-xl font-bold text-[#0d9488]">950.000 ₫</div>
+                                <div class="text-xs text-gray-400 mt-0.5">/đêm</div>
+                            </div>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">Tối đa 4 khách</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-2 pb-16 bg-teal-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <i class="fas fa-heart text-[#0d9488]"></i>
+                    <span class="text-[#0d9488] font-bold tracking-widest uppercase text-sm">Đánh giá</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Khách Hàng Nói Gì Về Chúng Tôi</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-teal-100/50 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-yellow-400 text-sm mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Tôi đã đặt phòng qua StayHub cho
+                            chuyến đi Đà Nẵng và thực sự ấn tượng. Villa view biển tuyệt đẹp, chủ nhà rất thân thiện.
+                            Quy trình đặt phòng đơn giản, không rườm rà. Chắc chắn sẽ quay lại!"</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-bold">
+                                M</div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Nguyễn Thị Minh Anh</h4>
+                                <p class="text-xs text-gray-500">Du khách từ Hà Nội</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-teal-100/50 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-yellow-400 text-sm mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Là chủ homestay, tôi rất hài lòng
+                            với nền tảng này. Giao diện quản lý dễ sử dụng, đơn đặt phòng được tổ chức rõ ràng. Doanh
+                            thu tăng 40% chỉ sau 3 tháng tham gia."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+                                H</div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Trần Văn Hùng</h4>
+                                <p class="text-xs text-gray-500">Chủ homestay tại Hội An</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-teal-100/50 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-yellow-400 text-sm mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Đặt phòng Đà Lạt cho gia đình 6
+                            người, tìm được bungalow rừng thông tuyệt vời. Giá cả hợp lý, hỗ trợ khách hàng phản hồi
+                            nhanh. Trải nghiệm tuyệt vời!"</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+                                N</div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Lê Thị Hồng Nhung</h4>
+                                <p class="text-xs text-gray-500">Du khách từ TP. HCM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="bg-gray-50 pt-2 mt-2">
+        <div id="footer"></div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>
+        function initNavbar() {
+            const btn = document.getElementById("menu-btn");
+            const menu = document.getElementById("mobile-menu");
+
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    menu.classList.toggle("hidden");
+                });
+            }
+        }
+
+        fetch("../../components/header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+                initNavbar();
+                auth.updateNavBar();
+            });
+
+        fetch("../../components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+                loadLeafletScript(initLeafletMap);
+            });
+
+        function loadLeafletScript(callback) {
+
+            if (typeof L !== "undefined") {
+                callback();
+                return;
+            }
+
+            const script = document.createElement("script");
+
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+
+            script.onload = callback;
+
+            document.body.appendChild(script);
+        }
+
+
+        // Init Map
+        function initLeafletMap() {
+
+            const mapContainer = document.getElementById("map");
+
+            if (!mapContainer) return;
+
+            const map = L.map("map").setView([10.7380025, 106.6752572], 15);
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: "© OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+            L.marker([10.7380025, 106.6752572])
+                .addTo(map)
+                .bindPopup("StayHub")
+                .openPopup();
+
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 rounded-full 
+bg-[#0d9488] text-white shadow-xl hidden 
+items-center justify-center hover:scale-110 
+transition duration-300 z-50">
+
+        <i class="fas fa-arrow-up"></i>
+
+    </button>
+
+    <script>
+
+        const destinationSwiper = new Swiper(".destinationSwiper", {
+
+            loop: true,
+
+            spaceBetween: 20,
+
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+
+            breakpoints: {
+                0: {
+                    slidesPerView: 1,
+                },
+
+                640: {
+                    slidesPerView: 2,
+                },
+
+                1024: {
+                    slidesPerView: 4,
+                },
+            },
+        });
+
+        const showAllBtn = document.getElementById("showAllBtn");
+
+        const wrapper = document.getElementById("destinationWrapper");
+
+        let expanded = false;
+
+        showAllBtn.addEventListener("click", () => {
+
+            if (!expanded) {
+                document.querySelector(".swiper-button-next").remove();
+
+                document.querySelector(".swiper-button-prev").remove();
+
+                destinationSwiper.destroy(true, true);
+
+                wrapper.classList.remove("swiper-wrapper");
+
+                wrapper.classList.add(
+                    "grid",
+                    "grid-cols-1",
+                    "sm:grid-cols-2",
+                    "md:grid-cols-3",
+                    "lg:grid-cols-5",
+                    "gap-6"
+                );
+
+                document.querySelectorAll(".swiper-slide").forEach(slide => {
+                    slide.classList.remove("swiper-slide");
+                });
+
+                showAllBtn.innerHTML = `
+                Thu gọn
+                <i class="fas fa-arrow-up ml-1 text-sm"></i>
+            `;
+
+                expanded = true;
+
+            } else {
+
+                location.reload();
+
+            }
+
+        });
+window.addEventListener("DOMContentLoaded", () => {
+
+    const backToTopBtn =
+    document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 400) {
+
+            backToTopBtn.classList.remove("hidden");
+            backToTopBtn.classList.add("flex");
+
+        }
+
+        else {
+
+            backToTopBtn.classList.add("hidden");
+            backToTopBtn.classList.remove("flex");
+
+        }
+
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 400) {
+
+                backToTopBtn.classList.remove("hidden");
+                backToTopBtn.classList.add("flex");
+
+            }
+
+            else {
+
+                backToTopBtn.classList.add("hidden");
+                backToTopBtn.classList.remove("flex");
+
+            }
+
+        });
+
+        backToTopBtn.addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

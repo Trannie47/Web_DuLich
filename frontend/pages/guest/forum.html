@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diễn đàn - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased font-['Inter']">
+
+    <div id="header"></div>
+
+    <section class="bg-[#0d9488] pt-12 pb-0">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-12">
+            <div class="text-white">
+                <h1 class="text-4xl font-bold mb-3">Cộng đồng StayHub</h1>
+                <p class="text-teal-100 text-base">Kết nối, chia sẻ và học hỏi từ cộng đồng du lịch & chủ nhà</p>
+            </div>
+            <button
+                class="bg-white text-[#0d9488] font-bold px-6 py-3 rounded-lg shadow-sm hover:bg-gray-50 transition flex items-center gap-2">
+                <i class="fas fa-plus"></i> Tạo chủ đề mới
+            </button>
+        </div>
+        <div class="bg-[#0f766e] text-teal-50 py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap gap-8 text-sm">
+                <div><span class="font-bold text-white text-base">8</span> chủ đề</div>
+                <div><span class="font-bold text-white text-base">12.068</span> bài viết</div>
+                <div><span class="font-bold text-white text-base">1,234</span> thành viên</div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+
+        <aside class="w-full lg:w-1/4 shrink-0">
+            <div class="bg-white rounded-xl border border-gray-200 p-2 mb-6">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" placeholder="Tìm chủ đề..."
+                        class="w-full pl-10 pr-4 py-2 border-none outline-none text-sm text-gray-700">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 px-2">Danh mục</h3>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="#"
+                            class="flex justify-between items-center px-4 py-3 bg-teal-50 text-[#0d9488] rounded-lg font-bold text-sm transition">
+                            <span class="flex items-center gap-3">Tất cả</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex justify-between items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition">
+                            <span class="flex items-center gap-3"><i class="far fa-comment w-4 text-center"></i>
+                                Chung</span>
+                            <span class="text-xs text-gray-400 font-normal">342</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex justify-between items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition">
+                            <span class="flex items-center gap-3"><i class="fas fa-map-marker-alt w-4 text-center"></i>
+                                Điểm đến</span>
+                            <span class="text-xs text-gray-400 font-normal">567</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex justify-between items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition">
+                            <span class="flex items-center gap-3"><i class="fas fa-house-user w-4 text-center"></i> Chủ
+                                nhà</span>
+                            <span class="text-xs text-gray-400 font-normal">289</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex justify-between items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition">
+                            <span class="flex items-center gap-3"><i class="fas fa-compass w-4 text-center"></i> Trải
+                                nghiệm</span>
+                            <span class="text-xs text-gray-400 font-normal">456</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex justify-between items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition">
+                            <span class="flex items-center gap-3"><i class="far fa-lightbulb w-4 text-center"></i> Mẹo &
+                                Thủ thuật</span>
+                            <span class="text-xs text-gray-400 font-normal">198</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex justify-between items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition">
+                            <span class="flex items-center gap-3"><i class="far fa-comment-dots w-4 text-center"></i>
+                                Góp ý</span>
+                            <span class="text-xs text-gray-400 font-normal">87</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="w-full lg:w-3/4">
+            <div class="flex flex-col gap-4 mb-10">
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-[#0d9488]">Ghim</span>
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-500">Hot</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Điểm
+                                đến</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">Chia sẻ kinh nghiệm đặt
+                            homestay ở Đà Lạt giá rẻ</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">DuLichViet2026</span> • 2 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 45</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 1234</div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-[#0d9488]">Ghim</span>
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-500">Hot</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Chủ
+                                nhà</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">Mẹo tăng tỷ lệ lấp đầy
+                            phòng từ 30% lên 85%</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">HostPro_VN</span> • 2 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 67</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 2345</div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-500">Hot</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Trải
+                                nghiệm</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">Review chi tiết 5
+                            homestay view biển ở Phú Quốc</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">BeachLover99</span> • 3 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 32</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 987</div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Chủ
+                                nhà</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">Có nên đầu tư homestay
+                            ở Hội An năm 2026?</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">DauTuNha</span> • 3 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 28</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 876</div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Điểm
+                                đến</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">Lịch trình 4 ngày khám
+                            phá miền Tây từ Cần Thơ</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">MienTayExplorer</span> • 4 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 19</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 654</div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span
+                                class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-500">Hot</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Góp
+                                ý</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">StayHub nên thêm tính
+                            năng gì theo ý bạn?</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">UserFeedback</span> • 2 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 56</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 1567</div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Mẹo &
+                                Thủ thuật</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">Cách chụp ảnh phòng đẹp
+                            bằng điện thoại</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">PhotoHost_VN</span> • 4 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 23</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 789</div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-5 flex items-start gap-4 hover:border-teal-200 transition cursor-pointer shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span
+                                class="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-500">Chung</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug mb-1 truncate">Tìm bạn đồng hành đi
+                            Sapa cuối tuần này</h3>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium text-gray-700">SapaDreamer</span> • 6 ngày trước
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0 mt-1">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-comment-alt w-3 text-center"></i> 12</div>
+                        <div class="text-[11px] text-gray-400 flex items-center gap-1.5"><i
+                                class="far fa-eye w-3 text-center"></i> 432</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center">
+                <button
+                    class="bg-white border border-gray-200 text-gray-600 font-semibold px-6 py-2.5 rounded-xl hover:bg-gray-50 transition shadow-sm text-sm">
+                    Tải thêm chủ đề
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="bg-gray-50 pt-8 mt-8">
+        <div id="footer"></div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>
+        function initNavbar() {
+            const btn = document.getElementById("menu-btn");
+            const menu = document.getElementById("mobile-menu");
+
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    menu.classList.toggle("hidden");
+                });
+            }
+        }
+
+        fetch("../../components/header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+                initNavbar();
+                auth.updateNavBar();
+            });
+
+        fetch("../../components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+                loadLeafletScript(initLeafletMap);
+            });
+
+        function loadLeafletScript(callback) {
+
+            if (typeof L !== "undefined") {
+                callback();
+                return;
+            }
+
+            const script = document.createElement("script");
+
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+
+            script.onload = callback;
+
+            document.body.appendChild(script);
+        }
+
+
+        // Init Map
+        function initLeafletMap() {
+
+            const mapContainer = document.getElementById("map");
+
+            if (!mapContainer) return;
+
+            const map = L.map("map").setView([10.7380025, 106.6752572], 15);
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: "© OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+            L.marker([10.7380025, 106.6752572])
+                .addTo(map)
+                .bindPopup("StayHub")
+                .openPopup();
+
+        }
+    </script>
+</body>
+
+</html>

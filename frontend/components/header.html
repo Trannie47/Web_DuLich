@@ -1,0 +1,40 @@
+<nav class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm transition-all duration-300" id="main-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+            <a href="../guest/home.html" class="nav-link flex items-center gap-2" data-target="home">
+                <div class="w-10 h-10 bg-[#0d9488] rounded-lg flex items-center justify-center text-white text-xl shadow-md">
+                    <i class="fas fa-hotel"></i>
+                </div>
+                <span class="text-2xl font-bold text-[#0d9488] tracking-tight">StayHub</span>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-6 text-sm font-medium text-gray-600">
+                <a href="../guest/home.html" class="nav-link hover:text-[#0d9488] transition" data-target="home">Trang chủ</a>
+                <a href="../guest/booking.html" class="nav-link hover:text-[#0d9488] transition" data-target="booking">Đặt phòng ngay</a>
+                <a href="../guest/tim_phong.html" class="nav-link hover:text-[#0d9488] transition" data-target="tim_phong">Tìm phòng</a>
+                <a href="../guest/deals.html" class="nav-link hover:text-[#0d9488] transition" data-target="deals">Ưu đãi</a>
+                <a href="../guest/blog.html" class="nav-link hover:text-[#0d9488] transition" data-target="blog">Blog</a>
+                <a href="../guest/forum.html" class="nav-link hover:text-[#0d9488] transition" data-target="forum">Diễn đàn</a>
+            </div>
+
+            <div id="auth-section-desktop" class="hidden lg:flex items-center gap-4"></div>
+
+            <button id="menu-btn" class="lg:hidden text-2xl text-gray-700">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-5 border-t border-gray-100 bg-white">
+        <div class="flex flex-col space-y-4 text-gray-700 font-medium mt-4">
+            <a href="../guest/home.html" class="nav-link" data-target="home">Trang chủ</a>
+            <a href="../guest/booking.html" class="nav-link" data-target="booking">Đặt phòng ngay</a>
+            <a href="../guest/tim_phong.html" class="nav-link" data-target="tim_phong">Tìm phòng</a>
+            <a href="../guest/deals.html" class="nav-link" data-target="deals">Ưu đãi</a>
+            <a href="../guest/blog.html" class="nav-link" data-target="blog">Blog</a>
+            <a href="../guest/forum.html" class="nav-link" data-target="forum">Diễn đàn</a>
+
+            <div id="auth-section-mobile" class="border-t pt-4 flex flex-col gap-3"></div>
+        </div>
+    </div>
+</nav>

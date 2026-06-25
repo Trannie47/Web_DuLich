@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Đơn đặt phòng - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-gray-50/50 text-gray-800 antialiased font-['Inter']" data-owner-page="bookings">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <aside class="w-64 bg-white border-r border-gray-100 flex flex-col justify-between hidden md:flex shrink-0 z-10 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
+            <div>
+                <div class="h-20 flex items-center px-6 border-b border-gray-50">
+                    <div class="w-8 h-8 bg-[#0d9488] rounded-md flex items-center justify-center text-white mr-3 shadow-sm">
+                        <i class="fas fa-hotel text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0d9488] text-lg leading-tight tracking-tight">StayHub</div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Cổng chủ nhà</div>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-1.5 mt-2">
+                    <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-chart-pie w-5 text-center"></i> Tổng quan
+                    </a>
+                    <a href="rooms.html" class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-door-open w-5 text-center"></i> Quản lý phòng
+                    </a>
+                    <a href="bookings.html" class="flex items-center gap-3 px-4 py-3 bg-teal-50 text-[#0d9488] rounded-xl font-bold text-sm transition shadow-sm border border-teal-100/50">
+                        <i class="fas fa-clipboard-list w-5 text-center"></i> Đơn đặt phòng
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 px-4 py-2 mb-3">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover shadow-sm">
+                    <div>
+                        <div id="owner-sidebar-name" class="text-sm font-bold text-gray-900">Trần Văn Hùng</div>
+                        <div class="text-[11px] text-gray-500 font-medium">Chủ nhà</div>
+                    </div>
+                </div>
+                <a href="/Project_NMWebUD/frontend/pages/guest/login.html" data-auth-logout="true" class="flex items-center gap-3 px-4 py-2.5 text-gray-500 hover:bg-red-50 hover:text-red-600 rounded-xl font-medium text-sm transition">
+                    <i class="fas fa-sign-out-alt w-5 text-center"></i> Đăng xuất
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 relative">
+            <div class="max-w-6xl mx-auto">
+                
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Đơn đặt phòng</h1>
+                        <p class="text-gray-500 text-sm">Theo dõi và quản lý các lượt đặt phòng từ khách hàng</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input id="owner-booking-search" type="text" placeholder="Tìm tên khách, mã đơn..." class="pl-9 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm outline-none focus:border-[#0d9488] transition w-64 shadow-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 md:gap-3 mb-8 overflow-x-auto hide-scroll pb-1">
+                    <button data-booking-filter="" class="bg-[#0d9488] text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm whitespace-nowrap transition">
+                        Tất cả (12)
+                    </button>
+                    <button data-booking-filter="cho_xac_nhan" class="bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap shadow-sm">
+                        Chờ xác nhận (3)
+                    </button>
+                    <button data-booking-filter="da_xac_nhan" class="bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap shadow-sm">
+                        Đã xác nhận (5)
+                    </button>
+                    <button data-booking-filter="hoan_thanh" class="bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap shadow-sm">
+                        Hoàn thành (4)
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50/50 border-b border-gray-50">
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500">Khách hàng</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500">Phòng/Chỗ ở</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500">Ngày đặt</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500">Tổng tiền</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 text-center">Trạng thái</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="owner-booking-table-body" class="divide-y divide-gray-50">
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=100&q=80" class="w-9 h-9 rounded-full object-cover">
+                                            <div>
+                                                <div class="text-sm font-bold text-gray-900">Minh Anh</div>
+                                                <div class="text-[11px] text-gray-400">#SH-9921</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-sm font-medium text-gray-900 truncate max-w-[180px]">Villa Biển Đà Nẵng</div>
+                                        <div class="text-[11px] text-gray-400 flex items-center gap-1"><i class="far fa-calendar-alt"></i> 10/05 - 14/05</div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-xs text-gray-600">02/05/2026</div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-sm font-bold text-[#0d9488]">4.800.000 ₫</div>
+                                    </td>
+                                    <td class="px-6 py-5 text-center">
+                                        <span class="bg-green-50 text-green-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Đã xác nhận</span>
+                                    </td>
+                                    <td class="px-6 py-5 text-right">
+                                        <button class="text-gray-400 hover:text-[#0d9488] p-2 transition"><i class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=100&q=80" class="w-9 h-9 rounded-full object-cover">
+                                            <div>
+                                                <div class="text-sm font-bold text-gray-900">Quốc Bảo</div>
+                                                <div class="text-[11px] text-gray-400">#SH-9845</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-sm font-medium text-gray-900 truncate max-w-[180px]">Resort 5 Sao Phú Quốc</div>
+                                        <div class="text-[11px] text-gray-400 flex items-center gap-1"><i class="far fa-calendar-alt"></i> 20/05 - 25/05</div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-xs text-gray-600">01/05/2026</div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-sm font-bold text-[#0d9488]">17.500.000 ₫</div>
+                                    </td>
+                                    <td class="px-6 py-5 text-center">
+                                        <span class="bg-orange-50 text-orange-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Chờ xác nhận</span>
+                                    </td>
+                                    <td class="px-6 py-5 text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <button class="bg-teal-50 text-[#0d9488] p-2 rounded-lg hover:bg-[#0d9488] hover:text-white transition text-xs"><i class="fas fa-check"></i></button>
+                                            <button class="bg-red-50 text-red-500 p-2 rounded-lg hover:bg-red-500 hover:text-white transition text-xs"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&w=100&q=80" class="w-9 h-9 rounded-full object-cover">
+                                            <div>
+                                                <div class="text-sm font-bold text-gray-900">Lê Hương</div>
+                                                <div class="text-[11px] text-gray-400">#SH-9712</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-sm font-medium text-gray-900 truncate max-w-[180px]">Homestay Hội An</div>
+                                        <div class="text-[11px] text-gray-400 flex items-center gap-1"><i class="far fa-calendar-alt"></i> 15/04 - 17/04</div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-xs text-gray-600">10/04/2026</div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="text-sm font-bold text-[#0d9488]">2.400.000 ₫</div>
+                                    </td>
+                                    <td class="px-6 py-5 text-center">
+                                        <span class="bg-gray-100 text-gray-500 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Hoàn thành</span>
+                                    </td>
+                                    <td class="px-6 py-5 text-right">
+                                        <button class="text-gray-400 hover:text-[#0d9488] p-2 transition"><i class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="px-6 py-4 bg-gray-50/30 border-t border-gray-50 flex items-center justify-between">
+                        <p id="owner-booking-pagination-info" class="text-xs text-gray-500 font-medium">Hiển thị 1-10 trên 12 đơn hàng</p>
+                        <div class="flex gap-1">
+                            <button id="owner-booking-prev-page" class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-400 hover:bg-gray-50 transition text-xs"><i class="fas fa-chevron-left"></i></button>
+                            <button id="owner-booking-current-page" class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#0d9488] text-white font-bold text-xs">1</button>
+                            <button id="owner-booking-total-pages" class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition text-xs font-bold">2</button>
+                            <button id="owner-booking-next-page" class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-400 hover:bg-gray-50 transition text-xs"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/owner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            await auth.guardDashboardAccess('chu_nha');
+        });
+    </script>
+</body>
+</html>

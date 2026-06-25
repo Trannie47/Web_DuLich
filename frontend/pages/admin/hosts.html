@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý chủ nhà - Admin - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body class="bg-[#f8fafc] text-gray-800 antialiased font-['Inter'] relative">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside class="w-64 bg-[#111827] flex flex-col justify-between hidden md:flex shrink-0 z-10 shadow-xl">
+            <div>
+                <div class="h-20 flex items-center px-6 border-b border-gray-800">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-md flex items-center justify-center text-white mr-3">
+                        <i class="fas fa-shield-alt text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-lg leading-tight">StayHub</div>
+                        <div class="text-[10px] text-teal-400 font-bold uppercase tracking-widest">Admin Panel</div>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-1.5 mt-2">
+                    <a href="dashboard.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-chart-pie w-5 text-center"></i> Tổng quan
+                    </a>
+                    <a href="bookings.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-calendar-check w-5 text-center"></i> Quản lý đặt phòng
+                    </a>
+                    <a href="customers.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-users w-5 text-center"></i> Quản lý khách hàng
+                    </a>
+                    <a href="hosts.html"
+                        class="flex items-center gap-3 px-4 py-3 bg-[#0d9488] text-white rounded-xl font-bold text-sm transition shadow-sm">
+                        <i class="fas fa-user-tie w-5 text-center"></i> Quản lý chủ nhà
+                    </a>
+
+
+                    <a href="tien_nghi.html"
+class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+    <i class="fas fa-wifi w-5 text-center"></i>
+
+    Quản lý tiện nghi
+
+</a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-gray-800">
+                <div class="flex items-center gap-3 px-4 py-2 mb-3">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Admin" class="w-10 h-10 rounded-full object-cover border border-gray-700">
+                    <div>
+                        <div class="text-sm font-bold text-white">Admin StayHub</div>
+                        <div class="text-[11px] text-gray-400 font-medium">admin@stayhub.vn</div>
+                    </div>
+                </div>
+                <a href="../guest/home.html"
+                    class="flex items-center gap-3 px-4 py-2.5 text-gray-400 hover:bg-gray-800 hover:text-red-400 rounded-xl font-medium text-sm transition">
+
+                    <i class="fas fa-sign-out-alt w-5 text-center"></i>
+
+                    Đăng xuất
+
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 relative">
+            <div class="max-w-6xl mx-auto">
+
+                <div class="mb-8">
+                    <div class="flex items-start justify-between mb-8">
+
+                        <div>
+
+                            <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                                <span>StayHub</span>
+                                <i class="fas fa-chevron-right text-[8px]"></i>
+                                <span class="text-gray-600 font-medium">admin/hosts</span>
+                            </div>
+
+                            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">
+                                Quản lý chủ nhà
+                            </h1>
+
+                            <p class="text-gray-500 text-sm">
+                                Danh sách chủ nhà và các phòng của họ
+                            </p>
+
+                        </div>
+
+                        <button onclick="openAddHostModal()" class="mr-6 mt-2 w-14 h-14 rounded-2xl bg-white border-2 border-[#0d9488]
+        text-[#0d9488] flex items-center justify-center shadow-sm
+        hover:bg-[#0d9488] hover:text-white transition duration-300">
+
+                            <i class="fas fa-plus text-xl"></i>
+
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-gray-900"><span id="totalHosts">4</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase mt-1">Tổng chủ nhà</div>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-teal-50 text-[#0d9488] flex items-center justify-center text-xl shadow-sm">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-green-500"><span id="activeHosts">3</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase mt-1">Đang hoạt động</div>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-green-50 text-green-500 flex items-center justify-center text-xl shadow-sm">
+                            <i class="far fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-orange-500"><span id="inactiveHosts">0</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase mt-1">Ngừng hoạt động</div>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center text-xl shadow-sm">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm mb-8 flex">
+                    <div class="relative flex-1">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input id="searchHost" type="text" placeholder="Tìm theo tên, email..."
+                            class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:border-[#0d9488] transition">
+
+                    </div>
+                </div>
+
+
+                <div id="hostContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                </div>
+
+            </div>
+
+            <div id="manageHostModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+
+                <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeHostModal()"></div>
+
+                <div class="bg-white w-full max-w-md rounded-3xl
+        shadow-2xl relative z-10 overflow-hidden">
+
+                    <div class="px-6 py-5 border-b border-gray-100
+            flex items-center justify-between">
+
+                        <h2 class="text-xl font-bold text-gray-900">
+                            Quản lý chủ nhà
+                        </h2>
+
+                        <button onclick="closeHostModal()" class="text-gray-400 hover:text-red-500 text-xl">
+
+                            <i class="fas fa-times"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="p-6 space-y-4">
+
+                        <div>
+
+                            <label class="text-sm font-medium text-gray-600 mb-2 block">
+                                Tên chủ nhà
+                            </label>
+
+                            <input id="modalName" type="text" placeholder="Nhập tên chủ nhà"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                        </div>
+
+                        <div>
+
+                            <label class="text-sm font-medium text-gray-600 mb-2 block">
+                                Email
+                            </label>
+
+                            <input id="modalEmail" type="email" placeholder="Nhập email"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                        </div>
+
+                        <div>
+
+                            <label class="text-sm font-medium text-gray-600 mb-2 block">
+                                Số điện thoại
+                            </label>
+
+                            <input id="modalPhone" type="text" placeholder="Nhập số điện thoại"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                        </div>
+                        <div>
+
+                            <label class="text-sm font-medium text-gray-600 mb-2 block">
+                                Phòng đăng ký
+                            </label>
+
+                            <input id="modalRooms" type="number" placeholder="Nhập số phòng đăng ký"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                        </div>
+                        <label class="text-sm font-medium text-gray-600 mb-2 block">
+                            Trạng thái hoạt động
+                        </label>
+                        <select id="modalStatus"
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                            <option value="1">
+                                Hoạt động
+                            </option>
+
+                            <option value="0">
+                                Ngừng hoạt động
+                            </option>
+
+                        </select>
+
+                        <div class="flex gap-3 pt-2">
+
+                            <button onclick="saveHostEdit()" class="flex-1 bg-[#0d9488] hover:bg-[#0f766e]
+                    text-white font-bold py-3 rounded-xl">
+
+                                Lưu thay đổi
+
+                            </button>
+
+                            <button onclick="deleteHost()" class="flex-1 bg-red-500 hover:bg-red-600
+                    text-white font-bold py-3 rounded-xl">
+
+                                Xóa
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <script>
+
+                const API_URL =
+                    "https://backe.thientammedical.io.vn/api/admin/owner";
+
+                let currentHostId = null;
+
+                async function loadHosts() {
+
+                    const response =
+                        await fetch(API_URL + "/danh_sach.php");
+
+                    const result =
+                        await response.json();
+                    console.log(result);
+
+                    const container =
+                        document.getElementById("hostContainer");
+
+                    container.innerHTML = "";
+
+                    result.data.forEach(item => {
+
+                        container.innerHTML += `
+
+<div
+class="host-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden"
+data-status="${item.trang_thai}">
+
+<div class="p-6">
+
+<div class="flex items-start justify-between mb-6">
+
+<div>
+
+<h3 class="text-lg font-bold text-gray-900">
+${item.ho_ten}
+</h3>
+
+<p class="text-xs text-gray-400">
+${item.email}
+</p>
+
+<p class="text-xs text-gray-400">
+${item.so_dien_thoai ?? ""}
+</p>
+
+</div>
+
+<span class="
+${item.trang_thai == 1
+                                ? 'badge-active'
+                                : 'bg-red-100 text-red-500'}
+
+text-[10px]
+font-bold
+px-3
+py-1
+rounded-full">
+
+${item.trang_thai == 1
+                                ? 'Hoạt động'
+                                : 'Ngừng hoạt động'}
+
+</span>
+
+</div>
+
+
+<div class="grid grid-cols-2 gap-6 text-center border-y py-6 mb-4">
+
+<div>
+
+<div class="text-lg font-bold text-gray-900">
+${item.so_dien_thoai ?? ""}
+</div>
+
+<div class="text-[10px] text-gray-400 uppercase">
+Số điện thoại
+</div>
+
+</div>
+
+<div>
+
+<div class="text-sm font-bold text-gray-900 break-all">
+${item.email}
+</div>
+
+<div class="text-[10px] text-gray-400 uppercase">
+Email
+</div>
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+onclick='openHostModal(${JSON.stringify(item)})'
+class="flex-1 bg-yellow-400 text-white py-3 rounded-xl font-bold">
+
+Sửa
+
+</button>
+
+<button
+onclick="deleteHost(${item.id})"
+class="flex-1 bg-red-500 text-white py-3 rounded-xl font-bold">
+
+Xóa
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+                    });
+
+                    updateHostStatistics();
+
+                    searchHosts();
+                }
+
+
+                loadHosts();
+                let currentHostCard = null;
+
+                function openHostModal(item) {
+                    currentHostId = item.id;
+
+                    document.getElementById("modalName").value =
+                        item.ho_ten;
+
+                    document.getElementById("modalEmail").value =
+                        item.email;
+
+                    document.getElementById("modalPhone").value =
+                        item.so_dien_thoai;
+
+
+
+                    document.getElementById("modalStatus").value =
+                        item.trang_thai;
+
+                    document.getElementById("manageHostModal")
+                        .classList.remove("hidden");
+
+                    document.getElementById("manageHostModal")
+                        .classList.add("flex");
+
+                }
+
+                function closeHostModal() {
+
+                    document.getElementById("manageHostModal")
+                        .classList.add("hidden");
+
+                    document.getElementById("manageHostModal")
+                        .classList.remove("flex");
+
+                    document.body.classList.remove("modal-active");
+
+                }
+
+                async function saveHostEdit() {
+
+                    const ho_ten =
+                        document.getElementById("modalName").value;
+
+                    const email =
+                        document.getElementById("modalEmail").value;
+
+                    const so_dien_thoai =
+                        document.getElementById("modalPhone").value;
+
+
+
+                    const trang_thai =
+                        document.getElementById("modalStatus").value;
+
+
+                    const response =
+                        await fetch(
+                            API_URL + "/sua.php?id=" + currentHostId,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    ho_ten,
+                                    email,
+                                    so_dien_thoai,
+
+                                    trang_thai
+                                })
+                            }
+                        );
+
+                    const result =
+                        await response.json();
+
+                    alert(result.message);
+
+                    if (result.success) {
+
+                        closeHostModal();
+
+                        loadHosts();
+                    }
+                }
+
+
+
+                async function deleteHost(id) {
+
+                    if (confirm("Bạn có chắc muốn xóa?")) {
+
+                        const response =
+                            await fetch(
+                                API_URL + "/xoa.php?id=" + id
+                            );
+
+                        const result =
+                            await response.json();
+
+                        alert(result.message);
+
+                        if (result.success) {
+
+                            loadHosts();
+                        }
+                    }
+                }
+
+
+                function openAddHostModal() {
+
+                    document.getElementById("addHostModal")
+                        .classList.remove("hidden");
+
+                    document.getElementById("addHostModal")
+                        .classList.add("flex");
+
+                }
+
+                function closeAddHostModal() {
+
+                    document.getElementById("addHostModal")
+                        .classList.add("hidden");
+
+                    document.getElementById("addHostModal")
+                        .classList.remove("flex");
+
+                }
+                async function saveHost() {
+
+                    const ho_ten =
+                        document.getElementById("hostName").value;
+
+                    const email =
+                        document.getElementById("hostEmail").value;
+
+                    const so_dien_thoai =
+                        document.getElementById("hostPhone").value;
+
+                    if (
+                        ho_ten.trim() === "" ||
+                        email.trim() === "" ||
+                        so_dien_thoai.trim() === ""
+                    ) {
+
+                        alert("Vui lòng nhập đầy đủ");
+
+                        return;
+                    }
+                    if (!/^[0-9]+$/.test(so_dien_thoai)) {
+
+                        alert("Số điện thoại chỉ được nhập số");
+
+                        return;
+                    }
+                    if (!/^[0-9]{10}$/.test(so_dien_thoai)) {
+
+                        alert("Số điện thoại phải đúng 10 số");
+
+                        return;
+                    }
+
+                    const response =
+                        await fetch(
+                            API_URL + "/them.php",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    ho_ten,
+                                    email,
+                                    so_dien_thoai
+                                })
+                            }
+                        );
+
+                    const result =
+                        await response.json();
+
+                    alert(result.message);
+
+                    if (result.success) {
+
+                        document.getElementById("hostName").value = "";
+                        document.getElementById("hostEmail").value = "";
+                        document.getElementById("hostPhone").value = "";
+
+                        document.getElementById("searchHost").value = "";
+
+                        closeAddHostModal();
+
+                        await loadHosts();
+
+                        updateHostStatistics();
+                    }
+                }
+                function updateHostStatistics() {
+
+                    const hosts =
+                        document.querySelectorAll(".host-card");
+
+                    let totalHosts = 0;
+                    let activeHosts = 0;
+                    let inactiveHosts = 0;
+
+                    hosts.forEach(host => {
+
+                        totalHosts++;
+
+                        const status =
+                            host.dataset.status;
+
+                        if (status == 1) {
+                            activeHosts++;
+                        }
+                        else {
+                            inactiveHosts++;
+                        }
+
+
+
+                    });
+
+                    document.getElementById("totalHosts").innerText =
+                        totalHosts;
+
+                    document.getElementById("activeHosts").innerText =
+                        activeHosts;
+
+                    document.getElementById("inactiveHosts").innerText =
+                        inactiveHosts;
+                }
+
+                updateHostStatistics();
+
+                function searchHosts() {
+
+                    const keyword =
+                        document.getElementById("searchHost")
+                            .value
+                            .toLowerCase();
+
+                    const hosts =
+                        document.querySelectorAll(".host-card");
+
+                    hosts.forEach(host => {
+
+                        const text =
+                            host.innerText.toLowerCase();
+
+                        if (text.includes(keyword)) {
+
+                            host.style.display = "";
+
+                        }
+
+                        else {
+
+                            host.style.display = "none";
+
+                        }
+
+                    });
+
+                }
+
+                document
+                    .getElementById("searchHost")
+                    .addEventListener("keyup", searchHosts);
+            </script>
+            <div id="addHostModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+                <div class="bg-white w-full max-w-2xl rounded-3xl p-8">
+
+                    <div class="flex items-center justify-between mb-6">
+
+                        <h2 class="text-2xl font-bold text-gray-900">
+                            Thêm chủ nhà
+                        </h2>
+
+                        <button onclick="closeAddHostModal()" class="text-gray-400 hover:text-red-500 text-2xl">
+
+                            <i class="fas fa-xmark"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+
+                        <input id="hostName" type="text" placeholder="Tên chủ nhà"
+                            class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                        <input id="hostEmail" type="email" placeholder="Email"
+                            class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                        <input id="hostPhone" type="text" placeholder="Số điện thoại"
+                            class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+
+
+                    </div>
+
+                    <button onclick="saveHost()" class="mt-6 w-full bg-[#0d9488] hover:bg-[#0f766e]
+            text-white font-bold py-3 rounded-xl">
+
+                        Lưu chủ nhà
+
+                    </button>
+
+                </div>
+
+            </div>
+</body>
+
+</html>

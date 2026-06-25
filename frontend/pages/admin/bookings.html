@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đặt phòng - Admin - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body class="bg-[#f8fafc] text-gray-800 antialiased font-['Inter']">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside class="w-64 bg-[#111827] flex flex-col justify-between hidden md:flex shrink-0 z-10 shadow-xl">
+            <div>
+                <div class="h-20 flex items-center px-6 border-b border-gray-800">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-md flex items-center justify-center text-white mr-3">
+                        <i class="fas fa-shield-alt text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-lg leading-tight">StayHub</div>
+                        <div class="text-[10px] text-teal-400 font-bold uppercase tracking-widest">Admin Panel</div>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-1.5 mt-2">
+                    <a href="dashboard.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-chart-pie w-5 text-center"></i> Tổng quan
+                    </a>
+                    <a href="bookings.html"
+                        class="flex items-center gap-3 px-4 py-3 bg-[#0d9488] text-white rounded-xl font-bold text-sm transition shadow-sm">
+                        <i class="fas fa-calendar-check w-5 text-center"></i> Quản lý đặt phòng
+                    </a>
+                    <a href="customers.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-users w-5 text-center"></i> Quản lý khách hàng
+                    </a>
+                    <a href="hosts.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-user-tie w-5 text-center"></i> Quản lý chủ nhà
+                    </a>
+
+                    <a href="tien_nghi.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-wifi w-5 text-center"></i>
+
+                        Quản lý tiện nghi
+
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-gray-800">
+                <div class="flex items-center gap-3 px-4 py-2 mb-3">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Admin" class="w-10 h-10 rounded-full object-cover border border-gray-700">
+                    <div>
+                        <div class="text-sm font-bold text-white">Admin StayHub</div>
+                        <div class="text-[11px] text-gray-400 font-medium">admin@stayhub.vn</div>
+                    </div>
+                </div>
+                <a href="../guest/home.html"
+                    class="flex items-center gap-3 px-4 py-2.5 text-gray-400 hover:bg-gray-800 hover:text-red-400 rounded-xl font-medium text-sm transition">
+
+                    <i class="fas fa-sign-out-alt w-5 text-center"></i>
+
+                    Đăng xuất
+
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10">
+            <div class="max-w-6xl mx-auto">
+
+                <div class="flex items-start justify-between mb-8">
+
+                    <div>
+
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
+
+                            <span>StayHub</span>
+
+                            <i class="fas fa-chevron-right text-[8px]"></i>
+
+                            <span class="text-gray-600 font-medium">
+                                admin/bookings
+                            </span>
+
+                        </div>
+
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">
+                            Quản lý đặt phòng
+                        </h1>
+
+                        <p class="text-gray-500 text-sm">
+                            Quản lý tất cả các đơn đặt phòng trên hệ thống
+                        </p>
+
+                    </div>
+
+                    <button onclick="openAddBookingModal()"
+                        class="mr-8 mt-2 w-14 h-14 rounded-2xl bg-white border-2 border-[#0d9488] text-[#0d9488] flex items-center justify-center shadow-sm hover:bg-[#0d9488] hover:text-white transition duration-300">
+
+                        <i class="fas fa-plus text-xl"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+
+                    <button id="filter-all"
+                        class="bg-white p-5 rounded-2xl border-2 border-[#0d9488] shadow-sm text-left hover:scale-[1.02] transition">
+                        <div id="totalCount" class="text-2xl font-bold text-gray-900">0</div>
+                        <div class="text-xs font-bold text-gray-400 uppercase mt-1">
+                            Tất cả
+                        </div>
+                    </button>
+
+                    <button id="filter-pending"
+                        class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-left hover:border-orange-200 hover:scale-[1.02] transition">
+                        <div id="pendingCount" class="text-2xl font-bold text-orange-500">0</div>
+                        <div class="text-xs font-bold text-gray-400 uppercase mt-1">
+                            Chờ xác nhận
+                        </div>
+                    </button>
+
+                    <button id="filter-confirmed"
+                        class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-left hover:border-green-200 hover:scale-[1.02] transition">
+                        <div id="confirmedCount" class="text-2xl font-bold text-green-500">0</div>
+                        <div class="text-xs font-bold text-gray-400 uppercase mt-1">
+                            Đã xác nhận
+                        </div>
+                    </button>
+
+                    <button id="filter-completed"
+                        class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-left hover:border-blue-200 hover:scale-[1.02] transition">
+                        <div id="completedCount" class="text-2xl font-bold text-blue-500">0</div>
+                        <div class="text-xs font-bold text-gray-400 uppercase mt-1">
+                            Hoàn thành
+                        </div>
+                    </button>
+
+                </div>
+
+                <div
+                    class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm mb-6 flex flex-col md:flex-row gap-4 justify-between">
+                    <div class="relative flex-1">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input id="searchBooking" type="text" placeholder="Tìm theo tên khách, tên phòng, mã đặt..."
+                            class="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:border-[#0d9488] transition">
+                    </div>
+                    <select id="statusFilter"
+                        class="bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#0d9488] transition text-gray-600">
+
+                        <option value="all">
+                            Tất cả trạng thái
+                        </option>
+
+                        <option value="cho_xac_nhan">
+                            Chờ xác nhận
+                        </option>
+
+                        <option value="da_xac_nhan">
+                            Đã xác nhận
+                        </option>
+
+                        <option value="hoan_thanh">
+                            Hoàn thành
+                        </option>
+
+                        <option value="da_huy">
+                            Đã hủy
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[1000px]">
+                            <thead>
+                                <tr class="bg-gray-50/50 border-b border-gray-100">
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Mã đặt</th>
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Khách hàng</th>
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Chỗ ở</th>
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Nhận/Trả phòng</th>
+                                    <th
+                                        class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-center">
+                                        Số đêm</th>
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Tổng tiền</th>
+                                    <th
+                                        class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-center">
+                                        Trạng thái</th>
+                                    <th
+                                        class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-right">
+                                        Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingTableBody" class="divide-y divide-gray-50">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <!-- MODAL THÊM ĐẶT PHÒNG -->
+    <div id="addBookingModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+        <div class="bg-white w-full max-w-2xl rounded-3xl p-8">
+
+            <div class="flex items-center justify-between mb-6">
+
+                <h2 class="text-2xl font-bold text-gray-900">
+                    Thêm đặt phòng
+                </h2>
+
+                <button onclick="closeAddBookingModal()" class="text-gray-400 hover:text-red-500 text-2xl">
+
+                    <i class="fas fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <div class="relative">
+
+                    <label class="text-sm font-semibold text-gray-700">
+                        Khách hàng
+                    </label>
+
+                    <input id="khachHangId" autocomplete="off" type="text" placeholder="Nhập tên hoặc ID khách hàng"
+                        onkeyup="filterKhachHang()" onclick="showKhachHangDropdown()"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+
+                    <div id="khachHangDropdown"
+                        class="absolute z-50 bg-white border border-gray-200 rounded-xl w-full mt-1 shadow-lg max-h-40 overflow-y-auto hidden">
+                    </div>
+
+                </div>
+
+                <div class="relative">
+
+                    <label class="text-sm font-semibold text-gray-700">
+                        Chỗ ở
+                    </label>
+
+                    <input id="choOId" autocomplete="off" type="text" placeholder="Nhập tên hoặc ID chỗ ở"
+                        onkeyup="filterChoO()" onclick="showChoODropdown()"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+
+                    <div id="choODropdown"
+                        class="absolute z-50 bg-white border border-gray-200 rounded-xl w-full mt-1 shadow-lg max-h-40 overflow-y-auto hidden">
+                    </div>
+
+                </div>
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Ngày nhận phòng
+                    </label>
+
+                    <input id="checkin" type="date"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+                </div>
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Ngày trả phòng
+                    </label>
+
+                    <input id="checkout" type="date"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+                </div>
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Số khách
+                    </label>
+
+                    <input id="soKhach" type="number" min="1" placeholder="Nhập số khách"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+                </div>
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Tổng tiền
+                    </label>
+
+                    <input id="totalPrice" type="number" min="1" placeholder="Nhập tổng tiền"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+                </div>
+
+                <div class="col-span-2">
+
+                    <label class="text-sm font-semibold text-gray-700">
+                        Ghi chú
+                    </label>
+
+                    <textarea id="ghiChu" placeholder="Nhập ghi chú"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]"></textarea>
+
+                </div>
+
+                <div class="col-span-2">
+
+                    <label class="text-sm font-semibold text-gray-700">
+                        Trạng thái
+                    </label>
+
+                    <select id="bookingStatus"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+
+                        <option value="cho_xac_nhan">
+                            Chờ xác nhận
+                        </option>
+
+                        <option value="da_xac_nhan">
+                            Đã xác nhận
+                        </option>
+
+                        <option value="hoan_thanh">
+                            Hoàn thành
+                        </option>
+
+                        <option value="da_huy">
+                            Đã hủy
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label class="text-sm font-semibold text-gray-700">
+                        Mã đặt phòng
+                    </label>
+
+                    <input id="maDatPhong" autocomplete="off" type="text" placeholder="VD: BK001"
+                        class="w-full border border-gray-200 rounded-xl px-4 py-3 mt-2 outline-none focus:border-[#0d9488]">
+
+                </div>
+
+            </div>
+            <button onclick="saveBooking()"
+                class="mt-6 w-full bg-[#0d9488] hover:bg-[#0f766e] text-white font-bold py-3 rounded-xl">
+
+                Lưu đặt phòng
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API_URL =
+            "https://backe.thientammedical.io.vn/api/admin/bookings";
+
+        let currentEditId = null;
+
+        function openAddBookingModal() {
+
+            currentEditId = null;
+
+            document.getElementById("khachHangId").value = "";
+
+            document.getElementById("choOId").value = "";
+
+            document.getElementById("checkin").value = "";
+
+            document.getElementById("checkout").value = "";
+
+            document.getElementById("soKhach").value = "";
+
+            document.getElementById("totalPrice").value = "";
+
+            document.getElementById("ghiChu").value = "";
+
+            document.getElementById("bookingStatus").value =
+                "cho_xac_nhan";
+
+            document.getElementById("maDatPhong").value = "";
+
+            hideKhachHangDropdown();
+
+            hideChoODropdown();
+
+            document
+                .getElementById("addBookingModal")
+                .classList.remove("hidden");
+
+            document
+                .getElementById("addBookingModal")
+                .classList.add("flex");
+        }
+
+        function closeAddBookingModal() {
+
+            document
+                .getElementById("addBookingModal")
+                .classList.add("hidden");
+
+            document
+                .getElementById("addBookingModal")
+                .classList.remove("flex");
+        }
+
+        async function loadBookings() {
+
+            const response =
+                await fetch(API_URL + "/danh_sach.php");
+
+            const result =
+                await response.json();
+            window.bookingData = result.data;
+            const tbody =
+                document.getElementById("bookingTableBody");
+
+            tbody.innerHTML = "";
+
+            result.data.forEach(item => {
+
+                tbody.innerHTML += `
+        <tr class="booking-row">
+
+            <td class="px-6 py-5 font-bold text-teal-600">
+                ${item.ma_dat_phong}
+            </td>
+
+            <td class="px-6 py-5">
+                ${item.ho_ten}
+            </td>
+
+            <td class="px-6 py-5">
+                ${item.ten_cho_o}
+            </td>
+
+            <td class="px-6 py-5">
+                ${item.ngay_nhan_phong}
+                <br>
+                ${item.ngay_tra_phong}
+            </td>
+
+            <td class="px-6 py-5 text-center">
+                ${item.so_dem}
+            </td>
+
+            <td class="px-6 py-5">
+                ${Number(item.tong_tien).toLocaleString()} ₫
+            </td>
+
+            <td class="px-6 py-5">
+                ${item.trang_thai}
+            </td>
+
+           
+
+           <td class="px-6 py-5">
+
+    <div class="flex gap-2">     
+
+    <button
+        onclick="editBooking(${item.id})"
+        class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-2 rounded-lg"
+    >
+        <i class="fas fa-pen"></i>
+    </button>
+
+    <button
+       onclick="deleteBooking(${item.id})"
+        class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded-lg"
+    >
+        <i class="fas fa-trash"></i>
+    </button>
+
+</div>
+</div>
+
+            </td>
+
+        </tr>
+        `;
+            });
+
+            updateStatistics(result.data);
+        }
+
+        function updateStatistics(data) {
+
+            document.getElementById("totalCount")
+                .innerText = data.length;
+
+            document.getElementById("pendingCount")
+                .innerText =
+                data.filter(x =>
+                    x.trang_thai === "cho_xac_nhan"
+                ).length;
+
+            document.getElementById("confirmedCount")
+                .innerText =
+                data.filter(x =>
+                    x.trang_thai === "da_xac_nhan"
+                ).length;
+
+            document.getElementById("completedCount")
+                .innerText =
+                data.filter(x =>
+                    x.trang_thai === "hoan_thanh"
+                ).length;
+        }
+        async function saveBooking() {
+
+            const checkin =
+                document.getElementById("checkin").value;
+
+            const checkout =
+                document.getElementById("checkout").value;
+
+            const ngayNhan =
+                new Date(checkin);
+
+            const ngayTra =
+                new Date(checkout);
+
+            const soDem =
+                Math.ceil(
+                    (ngayTra - ngayNhan)
+                    /
+                    (1000 * 60 * 60 * 24)
+                    //Là số mili giây trong 1 ngày.
+                );
+
+            if (soDem <= 0) {
+
+                alert(
+                    "Ngày trả phòng phải lớn hơn ngày nhận phòng"
+                );
+
+                return;
+            }
+
+            const data = {
+
+                ma_dat_phong:
+                    document.getElementById("maDatPhong")
+                        .value.trim(),
+
+                khach_hang_id:
+                    parseInt(
+                        document.getElementById("khachHangId")
+                            .value
+                            .split("-")[0]
+                            .replace("ID:", "")
+                    ),
+
+                cho_o_id:
+                    parseInt(
+                        document.getElementById("choOId")
+                            .value
+                            .split("-")[0]
+                            .replace("ID:", "")
+                    ),
+
+                ngay_nhan_phong:
+                    checkin,
+
+                ngay_tra_phong:
+                    checkout,
+
+                so_khach:
+                    parseInt(
+                        document.getElementById("soKhach")
+                            .value
+                    ),
+
+                so_dem:
+                    soDem,
+
+                tong_tien:
+                    parseFloat(
+                        document.getElementById("totalPrice")
+                            .value
+                    ),
+
+                ghi_chu:
+                    document.getElementById("ghiChu")
+                        .value,
+
+                trang_thai:
+                    document.getElementById("bookingStatus")
+                        .value
+
+            };
+            if (
+                data.khach_hang_id <= 0 ||
+                data.cho_o_id <= 0 ||
+                data.so_khach <= 0 ||
+                data.tong_tien <= 0
+            ) {
+
+                alert("Không được nhập số âm hoặc bằng 0");
+                if (!data.ma_dat_phong) {
+
+                    alert("Thiếu mã đặt phòng");
+
+                    return;
+                }
+
+                if (isNaN(data.khach_hang_id)) {
+
+                    alert("Thiếu khách hàng");
+
+                    return;
+                }
+
+                if (isNaN(data.cho_o_id)) {
+
+                    alert("Thiếu chỗ ở");
+
+                    return;
+                }
+
+                if (!data.ngay_nhan_phong) {
+
+                    alert("Thiếu ngày nhận phòng");
+
+                    return;
+                }
+
+                if (!data.ngay_tra_phong) {
+
+                    alert("Thiếu ngày trả phòng");
+
+                    return;
+                }
+
+                if (data.so_khach <= 0 || isNaN(data.so_khach)) {
+
+                    alert("Số khách phải lớn hơn 0");
+
+                    return;
+                }
+
+                if (data.tong_tien <= 0 || isNaN(data.tong_tien)) {
+
+                    alert("Tổng tiền phải lớn hơn 0");
+
+                    return;
+                }
+
+
+                return;
+            }
+            const maDatPhong =
+                document.getElementById("maDatPhong")
+                    .value
+                    .trim();
+
+            if (maDatPhong === "") {
+
+                alert("Mã đặt phòng không được để trống");
+
+                return;
+            }
+
+            const trungMa =
+                window.dsMaDatPhong.find(item =>
+
+                    item.ma_dat_phong.toLowerCase()
+                    ===
+                    maDatPhong.toLowerCase()
+
+                    &&
+
+                    item.id != currentEditId
+                );
+
+            if (trungMa) {
+
+                alert("Mã đặt phòng đã tồn tại");
+
+                return;
+            }
+            try {
+
+                const url =
+                    currentEditId
+                        ?
+                        "https://backe.thientammedical.io.vn/api/admin/bookings/sua.php?id="
+                        + currentEditId
+                        :
+                        "https://backe.thientammedical.io.vn/api/admin/bookings/them.php";
+
+                const response = await fetch(
+                    url,
+
+
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(data)
+                    }
+                );
+
+                const result = await response.json();
+
+                if (result.success) {
+
+                    alert("Thêm đặt phòng thành công");
+
+                    closeAddBookingModal();
+
+                    loadBookings();
+                    currentEditId = null;
+
+                } else {
+
+                    alert(result.message);
+                }
+
+            } catch (error) {
+
+                console.log(error);
+
+                alert("Lỗi kết nối server");
+            }
+        }
+        async function deleteBooking(id) {
+
+            if (confirm("Bạn có chắc muốn xóa?")) {
+
+                await fetch(
+                    API_URL + "/xoa.php?id=" + id
+                );
+
+                loadBookings();
+            }
+        }
+        function editBooking(id) {
+
+            const row =
+                window.bookingData.find(x => x.id == id);
+
+            if (!row) return;
+
+            currentEditId = id;
+
+            document.getElementById("khachHangId").value =
+                "ID: " +
+                row.khach_hang_id +
+                " - " +
+                row.ho_ten;
+
+            document.getElementById("choOId").value =
+                "ID: " +
+                row.cho_o_id +
+                " - " +
+                row.ten_cho_o;
+
+            document.getElementById("checkin").value =
+                row.ngay_nhan_phong;
+
+            document.getElementById("checkout").value =
+                row.ngay_tra_phong;
+
+            document.getElementById("soKhach").value =
+                row.so_khach;
+
+            document.getElementById("totalPrice").value =
+                row.tong_tien;
+
+            document.getElementById("ghiChu").value =
+                row.ghi_chu;
+
+            document.getElementById("bookingStatus").value =
+                row.trang_thai;
+
+            document.getElementById("maDatPhong").value =
+                row.ma_dat_phong;
+
+            document
+                .getElementById("addBookingModal")
+                .classList.remove("hidden");
+
+            document
+                .getElementById("addBookingModal")
+                .classList.add("flex");
+        }
+        async function loadSelectData() {
+
+            // LOAD KHÁCH HÀNG
+
+            const khResponse = await fetch(
+                "https://backe.thientammedical.io.vn/api/admin/customers/danh_sach.php"
+            );
+
+            const khResult = await khResponse.json();
+            window.dsKhachHang = khResult.data;
+
+            renderKhachHang(window.dsKhachHang);
+
+
+            // LOAD CHỖ Ở
+
+            const choOResponse = await fetch(
+                "https://backe.thientammedical.io.vn/api/admin/cho_o/danh_sach.php"
+            );
+
+            const choOResult = await choOResponse.json();
+            window.dsChoO = choOResult.data;
+
+            renderChoO(window.dsChoO);
+
+            const bookingResponse = await fetch(
+                API_URL + "/danh_sach.php"
+            );
+
+            const bookingResult = await bookingResponse.json();
+
+            window.dsMaDatPhong = bookingResult.data;
+
+            renderMaDatPhong(window.dsMaDatPhong);
+
+        }
+        loadBookings();
+
+        loadSelectData();
+
+        function renderKhachHang(data) {
+
+            const dropdown =
+                document.getElementById("khachHangDropdown");
+
+            dropdown.innerHTML = "";
+
+            data.forEach(item => {
+
+                dropdown.innerHTML += `
+            <div
+                onclick="chonKhachHang('ID: ${item.id} - ${item.ho_ten}')"
+                class="px-4 py-3 hover:bg-gray-100 cursor-pointer border-b"
+            >
+                ID: ${item.id} - ${item.ho_ten}
+            </div>
+        `;
+            });
+        }
+
+        function filterKhachHang() {
+
+            const keyword =
+                document.getElementById("khachHangId")
+                    .value
+                    .toLowerCase();
+
+            const filtered =
+                window.dsKhachHang.filter(item =>
+
+                    item.ho_ten.toLowerCase().includes(keyword)
+                    ||
+                    item.id.toString().includes(keyword)
+                );
+
+            renderKhachHang(filtered);
+
+            showKhachHangDropdown();
+        }
+
+        function chonKhachHang(value) {
+
+            document.getElementById("khachHangId")
+                .value = value;
+
+            hideKhachHangDropdown();
+        }
+
+        function showKhachHangDropdown() {
+
+            document.getElementById("khachHangDropdown")
+                .classList.remove("hidden");
+        }
+
+        function hideKhachHangDropdown() {
+
+            document.getElementById("khachHangDropdown")
+                .classList.add("hidden");
+        }
+
+        document.addEventListener("click", function (e) {
+
+            if (!e.target.closest(".relative")) {
+
+                hideKhachHangDropdown();
+
+                hideChoODropdown();
+
+                hideMaDatPhongDropdown();
+            }
+        });
+        // =======================
+        // CHỖ Ở
+        // =======================
+
+        function renderChoO(data) {
+
+            const dropdown =
+                document.getElementById("choODropdown");
+
+            dropdown.innerHTML = "";
+
+            data.forEach(item => {
+
+                dropdown.innerHTML += `
+            <div
+              onclick="chonChoO('ID: ${item.id} - ${item.ten_cho_o}')"
+                class="px-4 py-3 hover:bg-gray-100 cursor-pointer border-b"
+            >
+                ID: ${item.id} - ${item.ten_cho_o}
+            </div>
+        `;
+            });
+        }
+
+        function filterChoO() {
+
+            const keyword =
+                document.getElementById("choOId")
+                    .value
+                    .toLowerCase();
+
+            const filtered =
+                window.dsChoO.filter(item =>
+
+                    item.ten_cho_o.toLowerCase().includes(keyword)
+                    ||
+                    item.id.toString().includes(keyword)
+                );
+
+            renderChoO(filtered);
+
+            showChoODropdown();
+        }
+
+        function chonChoO(value) {
+
+            document.getElementById("choOId")
+                .value = value;
+
+            hideChoODropdown();
+        }
+        function showChoODropdown() {
+
+            document.getElementById("choODropdown")
+                .classList.remove("hidden");
+        }
+
+        function hideChoODropdown() {
+
+            document.getElementById("choODropdown")
+                .classList.add("hidden");
+        }
+
+        // seach+loc
+        document
+            .getElementById("searchBooking")
+            .addEventListener("input", filterBookings);
+
+        document
+            .getElementById("statusFilter")
+            .addEventListener("change", filterBookings);
+
+        function filterBookings() {
+
+            const keyword =
+                document.getElementById("searchBooking")
+                    .value
+                    .toLowerCase();
+
+            const status =
+                document.getElementById("statusFilter")
+                    .value;
+
+            const rows =
+                document.querySelectorAll(".booking-row");
+
+            rows.forEach(row => {
+
+                const text =
+                    row.innerText.toLowerCase();
+
+                const trangThai =
+                    row.children[6]
+                        .innerText
+                        .trim();
+
+                const matchKeyword =
+                    text.includes(keyword);
+
+                const matchStatus =
+                    status === "all"
+                    ||
+                    trangThai === status;
+
+                if (matchKeyword && matchStatus) {
+
+                    row.style.display = "";
+
+                } else {
+
+                    row.style.display = "none";
+                }
+            });
+        }
+
+
+    </script>
+
+
+
+    <div id="editModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+        <div class="bg-white rounded-2xl w-full max-w-lg p-6">
+
+            <div class="flex items-center justify-between mb-5">
+                <button onclick="saveEditBooking()"></button>
+                <h3 class="text-xl font-bold text-gray-900">
+                    Chỉnh sửa đặt phòng
+                </h3>
+
+                <button onclick="closeModal()" class="text-gray-400 hover:text-red-500 text-xl">
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="space-y-4">
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Tên khách hàng
+                    </label>
+
+                    <input id="editName"
+                        class="w-full mt-1 border border-gray-200 rounded-xl px-4 py-2 outline-none focus:border-[#0d9488]">
+                </div>
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Chỗ ở
+                    </label>
+
+                    <input id="editPlace"
+                        class="w-full mt-1 border border-gray-200 rounded-xl px-4 py-2 outline-none focus:border-[#0d9488]">
+                </div>
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Tổng tiền
+                    </label>
+
+                    <input id="editPrice"
+                        class="w-full mt-1 border border-gray-200 rounded-xl px-4 py-2 outline-none focus:border-[#0d9488]">
+                </div>
+
+                <div>
+                    <label class="text-sm font-semibold text-gray-700">
+                        Trạng thái
+                    </label>
+
+                    <select id="editStatus"
+                        class="w-full mt-1 border border-gray-200 rounded-xl px-4 py-2 outline-none focus:border-[#0d9488]">
+                        <option value="cho_xac_nhan">
+                            Chờ xác nhận
+                        </option>
+
+                        <option value="da_xac_nhan">
+                            Đã xác nhận
+                        </option>
+
+                        <option value="hoan_thanh">
+                            Hoàn thành
+                        </option>
+
+                        <option value="da_huy">
+                            Đã hủy
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="flex justify-end gap-3 mt-6">
+
+                <button onclick="closeModal()"
+                    class="px-4 py-2 rounded-xl border border-gray-200 text-gray-500 hover:bg-gray-50 transition">
+                    Hủy
+                </button>
+
+                <button onclick="saveBooking()"
+                    class="px-5 py-2 rounded-xl bg-[#0d9488] text-white hover:bg-[#0f766e] transition">
+                    Lưu thay đổi
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</body>
+
+</html>

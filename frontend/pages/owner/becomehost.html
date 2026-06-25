@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Tin Tức - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased font-['Inter']">
+
+    <div id="header-placeholder"></div>
+
+    <section class="relative pt-24 pb-32 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Host Hero Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gray-900/70 backdrop-blur-[2px]"></div>
+        </div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <div class="inline-block bg-white/20 backdrop-blur border border-white/30 px-5 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6">
+                Trở thành chủ nhà
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">Biến không gian của bạn thành thu nhập</h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto">Tham gia cùng 10,000+ chủ nhà trên StayHub. Đăng ký miễn phí, bắt đầu kiếm tiền ngay hôm nay.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#register-host" class="bg-[#0d9488] hover:bg-teal-700 text-white font-bold px-8 py-4 rounded-xl transition shadow-lg w-full sm:w-auto text-lg">Bắt đầu ngay</a>
+                <a href="#how-it-works" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 text-white font-bold px-8 py-4 rounded-xl transition shadow-lg w-full sm:w-auto text-lg">Tìm hiểu thêm</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#0d9488] py-8 text-white relative z-20 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-teal-600">
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold mb-1">10,000+</h3>
+                    <p class="text-teal-100 font-medium">Chủ nhà</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold mb-1">1M+</h3>
+                    <p class="text-teal-100 font-medium">Đặt phòng</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold mb-1">50+</h3>
+                    <p class="text-teal-100 font-medium">Thành phố</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold mb-1">4.8/5</h3>
+                    <p class="text-teal-100 font-medium">Đánh giá</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Tại sao chọn StayHub?</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Chúng tôi cung cấp mọi công cụ và hỗ trợ bạn cần để thành công</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-teal-50 text-[#0d9488] rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Thu nhập thụ động</h3>
+                    <p class="text-gray-500 leading-relaxed">Kiếm thu nhập ổn định từ phòng trống của bạn. Chủ nhà trung bình kiếm được 15-30 triệu/tháng.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-teal-50 text-[#0d9488] rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Bảo vệ toàn diện</h3>
+                    <p class="text-gray-500 leading-relaxed">Bảo hiểm tài sản lên đến 1 tỷ VNĐ. Xác minh khách hàng nghiêm ngặt trước khi đặt phòng.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-teal-50 text-[#0d9488] rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="far fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Linh hoạt thời gian</h3>
+                    <p class="text-gray-500 leading-relaxed">Tự quyết định lịch trống, giá phòng và quy tắc nhà của bạn. Không có ràng buộc dài hạn.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-teal-50 text-[#0d9488] rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Tiếp cận toàn cầu</h3>
+                    <p class="text-gray-500 leading-relaxed">Kết nối với hàng triệu du khách từ khắp nơi trên thế giới qua nền tảng StayHub.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-teal-50 text-[#0d9488] rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Hỗ trợ 24/7</h3>
+                    <p class="text-gray-500 leading-relaxed">Đội ngũ hỗ trợ chuyên nghiệp luôn sẵn sàng giúp đỡ bạn mọi lúc, mọi nơi.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-teal-50 text-[#0d9488] rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Công cụ phân tích</h3>
+                    <p class="text-gray-500 leading-relaxed">Bảng điều khiển thông minh giúp bạn theo dõi doanh thu, tỷ lệ lấp đầy và đánh giá.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Cách thức hoạt động</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Bắt đầu kiếm tiền chỉ với 4 bước đơn giản</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-center">
+                <div class="relative">
+                    <div class="step-number-bg left-1/2 transform -translate-x-1/2">01</div>
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-white border-2 border-teal-100 text-[#0d9488] rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Đăng ký tài khoản</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Tạo tài khoản chủ nhà miễn phí. Chỉ mất 2 phút để bắt đầu.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="hidden md:block absolute top-10 -left-1/2 w-full border-t-2 border-dashed border-teal-100 z-0"></div>
+                    <div class="step-number-bg left-1/2 transform -translate-x-1/2">02</div>
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-white border-2 border-teal-100 text-[#0d9488] rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Đăng phòng của bạn</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Thêm ảnh, mô tả, tiện nghi và thiết lập giá phòng.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="hidden md:block absolute top-10 -left-1/2 w-full border-t-2 border-dashed border-teal-100 z-0"></div>
+                    <div class="step-number-bg left-1/2 transform -translate-x-1/2">03</div>
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-white border-2 border-teal-100 text-[#0d9488] rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Xét duyệt nhanh</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Đội ngũ StayHub xét duyệt phòng của bạn trong 24-48 giờ.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="hidden md:block absolute top-10 -left-1/2 w-full border-t-2 border-dashed border-teal-100 z-0"></div>
+                    <div class="step-number-bg left-1/2 transform -translate-x-1/2">04</div>
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-white border-2 border-teal-100 text-[#0d9488] rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Nhận đặt phòng</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Phòng hiển thị trên nền tảng và bắt đầu nhận đặt phòng ngay!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-teal-50/50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Chủ nhà nói gì về StayHub?</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-teal-100 text-4xl absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Nguyễn Thị Lan" class="w-16 h-16 rounded-full object-cover shadow-sm">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-lg">Nguyễn Thị Lan</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">Đà Nẵng</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Từ khi tham gia StayHub, thu nhập từ căn hộ của tôi tăng gấp 3 lần. Công cụ quản lý rất dễ sử dụng!"</p>
+                    <div class="pt-4 border-t border-gray-100">
+                        <span class="text-xs text-gray-500 font-medium uppercase tracking-wide">Thu nhập trung bình:</span>
+                        <div class="font-bold text-[#0d9488] text-xl mt-1">25 triệu/tháng</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-teal-100 text-4xl absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Trần Minh Khang" class="w-16 h-16 rounded-full object-cover shadow-sm">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-lg">Trần Minh Khang</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">TP.HCM</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Tôi bắt đầu với 1 phòng và giờ đã có 5 phòng trên StayHub. Hệ thống tự động hóa giúp tiết kiệm rất nhiều thời gian."</p>
+                    <div class="pt-4 border-t border-gray-100">
+                        <span class="text-xs text-gray-500 font-medium uppercase tracking-wide">Thu nhập trung bình:</span>
+                        <div class="font-bold text-[#0d9488] text-xl mt-1">45 triệu/tháng</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-teal-100 text-4xl absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Lê Thị Hương" class="w-16 h-16 rounded-full object-cover shadow-sm">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-lg">Lê Thị Hương</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">Hội An</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Khách hàng quốc tế yêu thích homestay của tôi nhờ StayHub. Dịch vụ hỗ trợ luôn tuyệt vời!"</p>
+                    <div class="pt-4 border-t border-gray-100">
+                        <span class="text-xs text-gray-500 font-medium uppercase tracking-wide">Thu nhập trung bình:</span>
+                        <div class="font-bold text-[#0d9488] text-xl mt-1">30 triệu/tháng</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register-host" class="py-24 bg-gray-900 relative overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Đăng ký trở thành chủ nhà</h2>
+                    <p class="text-gray-500">Điền thông tin bên dưới, chúng tôi sẽ liên hệ sớm nhất</p>
+                </div>
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Họ và tên *</label>
+                        <input type="text" placeholder="Nhập họ và tên" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-3.5 outline-none focus:border-[#0d9488] transition text-sm text-gray-800" required>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Email *</label>
+                            <input type="email" placeholder="email@example.com" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-3.5 outline-none focus:border-[#0d9488] transition text-sm text-gray-800" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Số điện thoại *</label>
+                            <input type="tel" placeholder="090xxxxxxx" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-3.5 outline-none focus:border-[#0d9488] transition text-sm text-gray-800" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Thành phố *</label>
+                            <select class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-3.5 outline-none focus:border-[#0d9488] transition text-sm text-gray-600 cursor-pointer" required>
+                                <option value="" disabled selected hidden>Chọn thành phố</option>
+                                <option value="Hà Nội">Hà Nội</option>
+                                <option value="TP.HCM">TP.HCM</option>
+                                <option value="Đà Nẵng">Đà Nẵng</option>
+                                <option value="Đà Lạt">Đà Lạt</option>
+                                <option value="Hội An">Hội An</option>
+                                <option value="Phú Quốc">Phú Quốc</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Loại chỗ ở *</label>
+                            <select class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-3.5 outline-none focus:border-[#0d9488] transition text-sm text-gray-600 cursor-pointer" required>
+                                <option value="" disabled selected hidden>Chọn loại</option>
+                                <option value="Căn hộ">Căn hộ</option>
+                                <option value="Nhà riêng">Nhà riêng</option>
+                                <option value="Biệt thự">Biệt thự</option>
+                                <option value="Homestay">Homestay</option>
+                                <option value="Phòng trọ">Phòng trọ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-[#0d9488] hover:bg-teal-700 text-white font-bold py-4 rounded-xl transition shadow-lg mt-4 text-lg">
+                        Gửi đăng ký
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+   <div class="bg-gray-50 pt-16 mt-8">
+        <div id="footer"></div>
+    </div>
+
+    <script>
+        const basePath = "../../";
+
+        function initNavbar() {
+            const btn = document.getElementById("menu-btn");
+            const menu = document.getElementById("mobile-menu");
+
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    menu.classList.toggle("hidden");
+                });
+            }
+        }
+
+        function updateNavLinks() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                let target = link.getAttribute('data-target');
+
+                if (target === "home") {
+                    link.href = basePath + "index.html";
+                } else if (target === "owner") {
+                    link.href = "dashboard.html";
+                } else {
+                    link.href = basePath + "pages/guest/" + target + ".html";
+                }
+            });
+        }
+
+        async function loadComponent(url, placeholderId) {
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Load failed");
+
+                const html = await res.text();
+                const el = document.getElementById(placeholderId);
+
+                if (el) {
+                    el.innerHTML = html;
+                    el.classList.add("loaded");
+                }
+
+                return true;
+            } catch (err) {
+                console.error(`Lỗi khi load ${url}:`, err);
+                return false;
+            }
+        }
+
+        async function loadComponents() {
+            // Load header
+            const headerLoaded = await loadComponent(basePath + "components/header.html", "header-placeholder");
+
+            if (headerLoaded) {
+                initNavbar();      // ✅ fix quan trọng
+                updateNavLinks();  // ✅ update link sau khi header có DOM
+            }
+
+            // Load footer
+            await loadComponent(basePath + "components/footer.html", "footer-placeholder");
+        }
+
+        // Form submit
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            // Lấy dữ liệu (nếu cần)
+            const form = e.target;
+            const data = new FormData(form);
+
+            console.log(Object.fromEntries(data));
+
+            alert("Đăng ký thành công!");
+            form.reset();
+        }
+
+        // Gắn event submit cho form
+        function initForm() {
+            const form = document.querySelector("form");
+            if (form) {
+                form.addEventListener("submit", handleSubmit);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadComponents();
+            initForm();
+        });
+
+        fetch("../../components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+                loadLeafletScript(initLeafletMap);
+            });
+
+        function loadLeafletScript(callback) {
+
+            if (typeof L !== "undefined") {
+                callback();
+                return;
+            }
+
+            const script = document.createElement("script");
+
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+
+            script.onload = callback;
+
+            document.body.appendChild(script);
+        }
+
+
+        // Init Map
+        function initLeafletMap() {
+
+            const mapContainer = document.getElementById("map");
+
+            if (!mapContainer) return;
+
+            const map = L.map("map").setView([10.7380025,106.6752572], 15);
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: "© OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+            L.marker([10.7380025,106.6752572])
+                .addTo(map)
+                .bindPopup("StayHub")
+                .openPopup();
+
+        }
+    </script>
+</body>
+</html>

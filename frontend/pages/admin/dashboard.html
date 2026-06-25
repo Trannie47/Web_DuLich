@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body class="bg-[#f8fafc] text-gray-800 antialiased font-['Inter']">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside class="w-64 bg-[#111827] flex flex-col justify-between hidden md:flex shrink-0 z-10 shadow-xl">
+            <div>
+                <div class="h-20 flex items-center px-6 border-b border-gray-800">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-md flex items-center justify-center text-white mr-3 shadow-sm">
+                        <i class="fas fa-shield-alt text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-lg leading-tight tracking-tight">StayHub</div>
+                        <div class="text-[10px] text-teal-400 font-bold uppercase tracking-widest">Admin Panel</div>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-1.5 mt-2">
+
+                    <a href="./dashboard.html"
+                        class="flex items-center gap-3 px-4 py-3 bg-[#0d9488] text-white rounded-xl font-bold text-sm transition shadow-sm">
+
+                        <i class="fas fa-chart-pie w-5 text-center"></i>
+
+                        Tổng quan
+
+                    </a>
+
+                    <a href="./bookings.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-calendar-check w-5 text-center"></i>
+
+                        Quản lý đặt phòng
+
+                    </a>
+
+                    <a href="./customers.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-users w-5 text-center"></i>
+
+                        Quản lý khách hàng
+
+                    </a>
+
+                    <a href="./hosts.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-user-tie w-5 text-center"></i>
+
+                        Quản lý chủ nhà
+
+                    </a>
+                    <a href="tien_nghi.html"
+class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+    <i class="fas fa-wifi w-5 text-center"></i>
+
+    Quản lý tiện nghi
+
+</a>
+
+                </nav>
+
+            </div>
+
+            <div class="p-4 border-t border-gray-800">
+                <div class="flex items-center gap-3 px-4 py-2 mb-3">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Admin Avatar" class="w-10 h-10 rounded-full object-cover shadow-sm border border-gray-700">
+                    <div>
+                        <div class="text-sm font-bold text-white">Admin StayHub</div>
+                        <div class="text-[11px] text-gray-400 font-medium">admin@stayhub.vn</div>
+                    </div>
+                </div>
+                <a href="../guest/home.html"
+                    class="flex items-center gap-3 px-4 py-2.5 text-gray-400 hover:bg-gray-800 hover:text-red-400 rounded-xl font-medium text-sm transition">
+
+                    <i class="fas fa-sign-out-alt w-5 text-center"></i>
+
+                    Đăng xuất
+
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 relative">
+            <div class="max-w-6xl mx-auto">
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                            <span>StayHub</span> <i class="fas fa-chevron-right text-[8px]"></i>
+                            <span class="text-gray-600 font-medium">admin/dashboard</span>
+                        </div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Tổng quan hệ thống</h1>
+                        <p class="text-gray-500 text-sm">Chào mừng trở lại! Đây là tổng quan hôm nay.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button
+                            class="w-10 h-10 rounded-lg bg-white border border-gray-200 text-gray-400 flex items-center justify-center hover:bg-gray-50 transition"><i
+                                class="fas fa-bell"></i></button>
+                        <button
+                            class="w-10 h-10 rounded-lg bg-white border border-gray-200 text-gray-400 flex items-center justify-center hover:bg-gray-50 transition"><i
+                                class="fas fa-cog"></i></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
+                    <div class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col justify-center shadow-sm">
+                        <i class="fas fa-calendar-alt text-2xl text-[#0d9488] mb-4"></i>
+                        <h3 class="text-3xl font-extrabold text-gray-900 mb-1">6</h3>
+                        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Tổng đặt phòng</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col justify-center shadow-sm">
+                        <i class="fas fa-user text-2xl text-blue-500 mb-4"></i>
+                        <h3 class="text-3xl font-extrabold text-gray-900 mb-1">6</h3>
+                        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Tổng khách hàng</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col justify-center shadow-sm">
+                        <i class="fas fa-house-user text-2xl text-purple-500 mb-4"></i>
+                        <h3 class="text-3xl font-extrabold text-gray-900 mb-1">4</h3>
+                        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Tổng chủ nhà</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col justify-center shadow-sm">
+                        <i class="fas fa-door-open text-2xl text-orange-500 mb-4"></i>
+                        <h3 class="text-3xl font-extrabold text-gray-900 mb-1">6</h3>
+                        <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Tổng phòng</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-[#0d9488] rounded-2xl p-8 text-white mb-8 shadow-lg shadow-teal-500/20 relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10">
+                        <i class="fas fa-chart-line text-[150px] -mb-10 -mr-10"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <p class="text-teal-100 text-sm font-medium mb-1 uppercase tracking-wide">Tổng doanh thu</p>
+                        <h2 class="text-4xl md:text-5xl font-extrabold mb-3">29.750.000 ₫</h2>
+                        <div
+                            class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1.5 rounded-lg text-sm font-bold backdrop-blur-sm">
+                            <i class="fas fa-arrow-up"></i> +12.5% so với tháng trước
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-gray-50 flex justify-between items-center">
+                        <h3 class="font-bold text-gray-900 text-lg">Đặt phòng gần đây</h3>
+                        <span class="text-xs font-bold text-gray-400 bg-gray-100 px-3 py-1 rounded-md">6 tổng</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead>
+                                <tr class="bg-gray-50/50 border-b border-gray-50">
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                                        Mã đặt</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                                        Khách hàng</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                                        Phòng</th>
+                                    <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                                        Ngày</th>
+                                    <th
+                                        class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-400 text-right">
+                                        Tổng tiền</th>
+                                    <th
+                                        class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-400 text-center">
+                                        Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-50">
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4 text-xs font-medium text-gray-500"># bk001</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=100&q=80"
+                                                class="w-8 h-8 rounded-full object-cover">
+                                            <div class="text-sm font-bold text-gray-900">Nguyễn Thị Minh Anh</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-600 font-medium truncate max-w-[200px]">Villa
+                                        Biển Đà Nẵng - View Toàn Cảnh</td>
+                                    <td class="px-6 py-4 text-xs text-gray-400">2026-05-10 &rarr; 2026-05-14</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-gray-900 text-right">4.800.000 ₫</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <span
+                                            class="bg-green-50 text-green-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Đã
+                                            xác nhận</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4 text-xs font-medium text-gray-500"># bk002</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=100&q=80"
+                                                class="w-8 h-8 rounded-full object-cover">
+                                            <div class="text-sm font-bold text-gray-900">Nguyễn Thị Minh Anh</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-600 font-medium truncate max-w-[200px]">
+                                        Homestay Phố Cổ Hội An - Giữa Lòng Di Sản</td>
+                                    <td class="px-6 py-4 text-xs text-gray-400">2026-06-01 &rarr; 2026-06-04</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-gray-900 text-right">1.950.000 ₫</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <span
+                                            class="bg-orange-50 text-orange-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Chờ
+                                            xác nhận</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4 text-xs font-medium text-gray-500"># bk003</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=100&q=80"
+                                                class="w-8 h-8 rounded-full object-cover">
+                                            <div class="text-sm font-bold text-gray-900">Nguyễn Thị Minh Anh</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-600 font-medium truncate max-w-[200px]">
+                                        Bungalow Rừng Nhiệt Đới Đà Lạt</td>
+                                    <td class="px-6 py-4 text-xs text-gray-400">2026-03-05 &rarr; 2026-03-07</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-gray-900 text-right">1.700.000 ₫</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <span
+                                            class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Hoàn
+                                            thành</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4 text-xs font-medium text-gray-500"># bk004</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=100&q=80"
+                                                class="w-8 h-8 rounded-full object-cover">
+                                            <div class="text-sm font-bold text-gray-900">Trần Quốc Bảo</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-600 font-medium truncate max-w-[200px]">
+                                        Resort 5 Sao Phú Quốc - Bãi Biển Riêng</td>
+                                    <td class="px-6 py-4 text-xs text-gray-400">2026-05-20 &rarr; 2026-05-25</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-gray-900 text-right">17.500.000 ₫</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <span
+                                            class="bg-green-50 text-green-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Đã
+                                            xác nhận</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4 text-xs font-medium text-gray-500"># bk005</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&w=100&q=80"
+                                                class="w-8 h-8 rounded-full object-cover">
+                                            <div class="text-sm font-bold text-gray-900">Lê Thị Hồng Nhung</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-600 font-medium truncate max-w-[200px]">
+                                        Penthouse Sài Gòn - Tầng Thượng Sang Trọng</td>
+                                    <td class="px-6 py-4 text-xs text-gray-400">2026-04-15 &rarr; 2026-04-16</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-gray-900 text-right">2.800.000 ₫</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <span
+                                            class="bg-red-50 text-red-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Đã
+                                            hủy</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4 text-xs font-medium text-gray-500"># bk006</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=100&q=80"
+                                                class="w-8 h-8 rounded-full object-cover">
+                                            <div class="text-sm font-bold text-gray-900">Hoàng Thị Lan</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-600 font-medium truncate max-w-[200px]">Căn
+                                        Hộ View Biển Nha Trang</td>
+                                    <td class="px-6 py-4 text-xs text-gray-400">2026-05-01 &rarr; 2026-05-05</td>
+                                    <td class="px-6 py-4 text-sm font-bold text-gray-900 text-right">3.800.000 ₫</td>
+                                    <td class="px-6 py-4 text-center">
+                                        <span
+                                            class="bg-green-50 text-green-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Đã
+                                            xác nhận</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+  
+<script>
+
+const logoutBtn =
+document.querySelector(
+'a[href="../guest/home.html"]'
+);
+
+logoutBtn.addEventListener(
+'click',
+function(e){
+
+e.preventDefault();
+
+window.location.href =
+'../guest/login.html';
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý phòng - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        .modal-active { overflow: hidden; }
+        
+        /* Manage Room Tabs */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            border-bottom: 2px solid #0d9488;
+            color: #0d9488;
+            font-weight: 700;
+        }
+
+        /* Amenities Icons */
+        .amenity-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 8px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .amenity-box.active {
+            background-color: #f0fdfa; /* teal-50 */
+            color: #0d9488;
+            border-color: #ccfbf1; /* teal-100 */
+            font-weight: 600;
+        }
+        .amenity-box:not(.active) {
+            color: #6b7280; /* gray-500 */
+        }
+        .amenity-box:hover:not(.active) {
+            background-color: #f9fafb;
+        }
+
+        /* Status Buttons */
+        .status-btn.active-ready { background-color: #f0fdfa; color: #0d9488; border-color: #0d9488; }
+        .status-btn.active-booked { background-color: #eff6ff; color: #2563eb; border-color: #2563eb; }
+        .status-btn.active-maintenance { background-color: #fffbeb; color: #d97706; border-color: #d97706; }
+    </style>
+</head>
+<body class="bg-gray-50/50 text-gray-800 antialiased font-['Inter'] relative" data-owner-page="rooms">
+
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-white border-r border-gray-100 flex flex-col justify-between hidden md:flex shrink-0 z-10">
+            <div>
+                <div class="h-20 flex items-center px-6 border-b border-gray-50">
+                    <div class="w-8 h-8 bg-[#0d9488] rounded-md flex items-center justify-center text-white mr-3 shadow-sm">
+                        <i class="fas fa-hotel text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0d9488] text-lg leading-tight tracking-tight">StayHub</div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Cổng chủ nhà</div>
+                    </div>
+                </div>
+                <nav class="p-4 space-y-1.5 mt-2">
+                    <a href="../owner/dashboard.html" class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition"><i class="fas fa-chart-pie w-5"></i> Tổng quan</a>
+                    <a href="rooms.html" class="flex items-center gap-3 px-4 py-3 bg-teal-50 text-[#0d9488] rounded-xl font-bold text-sm transition"><i class="fas fa-door-open w-5"></i> Quản lý phòng</a>
+                    <a href="bookings.html" class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition"><i class="fas fa-clipboard-list w-5"></i> Đơn đặt phòng</a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-gray-50">
+                <a href="/Project_NMWebUD/frontend/pages/guest/login.html" data-auth-logout="true" class="flex items-center gap-3 px-4 py-2.5 text-gray-500 hover:bg-red-50 hover:text-red-600 rounded-xl font-medium text-sm transition"><i class="fas fa-sign-out-alt w-5"></i> Đăng xuất</a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto p-6 md:p-10 relative">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Quản lý phòng</h1>
+                        <p class="text-gray-500 text-sm">Danh sách các phòng/chỗ ở của bạn</p>
+                    </div>
+                    <button id="owner-open-wizard-button" onclick="openWizard()" class="bg-[#0d9488] hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl transition shadow-md flex items-center gap-2 text-sm">
+                        <i class="fas fa-plus"></i> Thêm phòng mới
+                    </button>
+                </div>
+
+                <div id="owner-room-list" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col sm:flex-row card-hover">
+                        <div class="relative w-full sm:w-2/5 h-48 sm:h-auto shrink-0">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3"><span class="bg-green-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">Sẵn sàng</span></div>
+                        </div>
+                        <div class="p-5 flex flex-col justify-between flex-1">
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-lg leading-snug mb-1.5">Villa Biển Đà Nẵng - View Toàn Cảnh</h3>
+                                <div class="text-xs text-gray-500 mb-4 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Sơn Trà, Đà Nẵng</div>
+                                <div class="flex items-center gap-3 text-xs text-gray-500 mb-4 font-medium">
+                                    <span class="flex items-center gap-1"><i class="fas fa-bed text-gray-400"></i> 3 phòng</span>
+                                    <span class="flex items-center gap-1"><i class="fas fa-user-friends text-gray-400"></i> 6 khách</span>
+                                    <span class="flex items-center gap-1 text-gray-700"><i class="fas fa-star text-yellow-400"></i> 4.9</span>
+                                </div>
+                            </div>
+                            <div class="flex items-end justify-between border-t border-gray-50 pt-4 mt-auto">
+                                <div><div class="text-lg font-extrabold text-[#0d9488]">1.200.000 ₫</div></div>
+                                <button onclick="openManageModal()" class="bg-teal-50 text-[#0d9488] hover:bg-[#0d9488] hover:text-white border border-teal-100 font-bold px-4 py-2 rounded-lg text-xs transition shadow-sm">
+                                    <i class="fas fa-pen mr-1"></i> Quản lý
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="manageRoomModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 sm:p-6">
+        <div class="absolute inset-0 bg-gray-900/40 backdrop-blur-sm" onclick="closeManageModal()"></div>
+        
+        <div class="relative bg-white rounded-3xl w-full max-w-2xl max-h-full overflow-hidden shadow-2xl flex flex-col animate-slide-up">
+            
+            <div class="px-6 py-4 flex items-center justify-between border-b border-gray-100 bg-white">
+                <div class="flex items-center gap-3">
+                    <img id="manage-room-cover-thumb" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&w=100&q=80" class="w-10 h-10 rounded-lg object-cover">
+                    <div>
+                        <h2 id="manage-room-title" class="text-sm font-bold text-gray-900 leading-tight">Villa Biển Đà Nẵng - View Toàn Cảnh</h2>
+                        <p id="manage-room-location" class="text-[11px] text-gray-500">Sơn Trà, Đà Nẵng</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="manage-room-status-badge" class="bg-green-50 text-green-600 border border-green-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Sẵn sàng</span>
+                    <button onclick="closeManageModal()" class="text-gray-400 hover:text-gray-700 transition"><i class="fas fa-times text-lg"></i></button>
+                </div>
+            </div>
+
+            <div class="px-6 flex gap-6 border-b border-gray-100 bg-white">
+                <button onclick="switchManageTab('info')" class="tab-btn active py-3 text-sm font-medium flex items-center gap-2 transition">
+                    <i class="fas fa-info-circle text-gray-400"></i> Thông tin
+                </button>
+                <button onclick="switchManageTab('history')" class="tab-btn py-3 text-sm font-medium flex items-center gap-2 transition text-gray-500">
+                    <i class="far fa-calendar-alt text-gray-400"></i> Lịch đặt
+                </button>
+                <button onclick="switchManageTab('reviews')" class="tab-btn py-3 text-sm font-medium flex items-center gap-2 transition text-gray-500">
+                    <i class="far fa-star text-gray-400"></i> Đánh giá
+                </button>
+                <button onclick="switchManageTab('pricing')" class="tab-btn py-3 text-sm font-medium flex items-center gap-2 transition text-gray-500">
+                    <i class="fas fa-tags text-gray-400"></i> Cài đặt giá
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 custom-scrollbar bg-white">
+                
+                <div id="tab-info" class="tab-content active">
+                    <img id="manage-room-main-image" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-48 object-cover rounded-2xl mb-6 shadow-sm">
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-sm"><i class="fas fa-home"></i></div>
+                            <div><p class="text-[10px] text-gray-400 uppercase font-bold">Loại phòng</p><p id="manage-room-type" class="text-sm font-bold text-gray-900">Villa</p></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-sm"><i class="fas fa-money-bill-wave"></i></div>
+                            <div><p class="text-[10px] text-gray-400 uppercase font-bold">Giá/đêm</p><p id="manage-room-price" class="text-sm font-bold text-gray-900">1.200.000 ₫</p></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-sm"><i class="fas fa-bed"></i></div>
+                            <div><p class="text-[10px] text-gray-400 uppercase font-bold">Số phòng ngủ</p><p id="manage-room-bedrooms" class="text-sm font-bold text-gray-900">3 phòng</p></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-sm"><i class="fas fa-bath"></i></div>
+                            <div><p class="text-[10px] text-gray-400 uppercase font-bold">Số phòng tắm</p><p id="manage-room-bathrooms" class="text-sm font-bold text-gray-900">2 phòng</p></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-sm"><i class="fas fa-user-friends"></i></div>
+                            <div><p class="text-[10px] text-gray-400 uppercase font-bold">Tối đa khách</p><p id="manage-room-capacity" class="text-sm font-bold text-gray-900">6 người</p></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-sm"><i class="far fa-calendar-alt"></i></div>
+                            <div><p class="text-[10px] text-gray-400 uppercase font-bold">Ngày tạo</p><p id="manage-room-created-at" class="text-sm font-bold text-gray-900">2024-11-01</p></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Mô tả</h4>
+                        <p id="manage-room-description" class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-4 rounded-xl border border-gray-100">Villa sang trọng với view biển toàn cảnh, bể bơi riêng và vườn nhiệt đới xanh mát. Thích hợp cho gia đình hoặc nhóm bạn.</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Tiện nghi</h4>
+                        <div id="manage-room-amenities" class="grid grid-cols-6 gap-2">
+                            <div class="amenity-box active"><i class="fas fa-wifi text-lg mb-1"></i><span class="text-[10px]">WiFi</span></div>
+                            <div class="amenity-box active"><i class="fas fa-swimming-pool text-lg mb-1"></i><span class="text-[10px]">Bể bơi</span></div>
+                            <div class="amenity-box active"><i class="fas fa-car text-lg mb-1"></i><span class="text-[10px]">Đỗ xe</span></div>
+                            <div class="amenity-box active"><i class="fas fa-utensils text-lg mb-1"></i><span class="text-[10px]">Bếp</span></div>
+                            <div class="amenity-box active"><i class="fas fa-snowflake text-lg mb-1"></i><span class="text-[10px]">Điều hòa</span></div>
+                            <div class="amenity-box active"><i class="fas fa-tv text-lg mb-1"></i><span class="text-[10px]">TV</span></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Cập nhật trạng thái</h4>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button data-room-status="san_sang" class="status-btn active-ready border rounded-xl py-2.5 text-sm font-bold transition">Sẵn sàng</button>
+                            <button data-room-status="da_dat" class="status-btn border border-gray-200 text-gray-500 rounded-xl py-2.5 text-sm font-medium hover:bg-gray-50 transition">Đã đặt</button>
+                            <button data-room-status="bao_tri" class="status-btn border border-gray-200 text-gray-500 rounded-xl py-2.5 text-sm font-medium hover:bg-gray-50 transition">Bảo trì</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-history" class="tab-content">
+                    <div class="text-center py-10 text-gray-400">
+                        <i class="fas fa-history text-4xl mb-3"></i><p class="text-sm">Chưa có dữ liệu lịch sử đặt phòng.</p>
+                    </div>
+                </div>
+                <div id="tab-reviews" class="tab-content">
+                    <div class="text-center py-10 text-gray-400">
+                        <i class="far fa-star text-4xl mb-3"></i><p class="text-sm">Phòng chưa có đánh giá nào.</p>
+                    </div>
+                </div>
+                <div id="tab-pricing" class="tab-content">
+                    <div class="space-y-4">
+                        <div><label class="text-xs font-bold text-gray-500">Giá ngày thường</label><input id="manage-room-weekday-price" type="text" value="1.200.000 đ" class="w-full mt-1 bg-gray-50 border rounded-lg p-3 text-sm"></div>
+                        <div><label class="text-xs font-bold text-gray-500">Giá cuối tuần</label><input id="manage-room-weekend-price" type="text" value="1.500.000 đ" class="w-full mt-1 bg-gray-50 border rounded-lg p-3 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-gray-100 bg-white flex gap-3">
+                <button id="manage-room-save-button" class="flex-1 bg-[#0d9488] hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2 text-sm">
+                    <i class="fas fa-pen"></i> Chỉnh sửa thông tin
+                </button>
+                <button id="manage-room-refresh-button" class="w-12 shrink-0 border border-gray-200 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-50 transition">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addRoomWizardModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 sm:p-6 bg-gray-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col animate-slide-up">
+            
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-white">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Thêm phòng mới</h2>
+                    <p class="text-xs text-[#0d9488] font-bold mt-1" id="wizardStepText">BƯỚC 1/4: THÔNG TIN CƠ BẢN</p>
+                </div>
+                <button onclick="closeWizard()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="p-6 custom-scrollbar max-h-[65vh] overflow-y-auto bg-gray-50/30">
+                <div id="step1" class="wizard-step block space-y-5">
+                    <div><label class="block text-xs font-bold text-gray-600 mb-2">Tên phòng / Chỗ ở *</label><input id="wizard-room-name" type="text" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none focus:border-teal-500" placeholder="VD: Villa Biển Đà Nẵng"></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-bold text-gray-600 mb-2">Loại chỗ ở *</label>
+                            <select id="wizard-room-type" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none focus:border-teal-500">
+                                <option>Villa</option><option>Khách sạn</option><option>Homestay</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-xs font-bold text-gray-600 mb-2">Thành phố *</label>
+                            <select id="wizard-room-city" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none focus:border-teal-500">
+                                <option>Đà Nẵng</option><option>TP.HCM</option><option>Hà Nội</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div><label class="block text-xs font-bold text-gray-600 mb-2">Phòng ngủ</label><input id="wizard-room-bedrooms" type="number" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none text-center" value="1"></div>
+                        <div><label class="block text-xs font-bold text-gray-600 mb-2">Phòng tắm</label><input id="wizard-room-bathrooms" type="number" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none text-center" value="1"></div>
+                        <div><label class="block text-xs font-bold text-gray-600 mb-2">Số khách</label><input id="wizard-room-capacity" type="number" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none text-center" value="2"></div>
+                    </div>
+                </div>
+
+                <div id="step2" class="wizard-step hidden">
+                    <p class="text-sm text-gray-500 mb-4">Chọn các tiện nghi mà chỗ ở của bạn cung cấp:</p>
+                    <div class="grid grid-cols-4 gap-3">
+                        <div data-amenity="WiFi" class="amenity-box active"><i class="fas fa-wifi text-xl mb-2"></i><span class="text-[10px]">WiFi</span></div>
+                        <div data-amenity="Bể bơi" class="amenity-box"><i class="fas fa-swimming-pool text-xl mb-2"></i><span class="text-[10px]">Bể bơi</span></div>
+                        <div data-amenity="Điều hòa" class="amenity-box active"><i class="fas fa-snowflake text-xl mb-2"></i><span class="text-[10px]">Điều hòa</span></div>
+                        <div data-amenity="TV" class="amenity-box"><i class="fas fa-tv text-xl mb-2"></i><span class="text-[10px]">TV</span></div>
+                        <div data-amenity="Bếp" class="amenity-box active"><i class="fas fa-utensils text-xl mb-2"></i><span class="text-[10px]">Bếp</span></div>
+                        <div data-amenity="Đỗ xe" class="amenity-box"><i class="fas fa-car text-xl mb-2"></i><span class="text-[10px]">Đỗ xe</span></div>
+                        <div data-amenity="Thú cưng" class="amenity-box"><i class="fas fa-paw text-xl mb-2"></i><span class="text-[10px]">Thú cưng</span></div>
+                        <div data-amenity="Không hút thuốc" class="amenity-box"><i class="fas fa-smoking-ban text-xl mb-2"></i><span class="text-[10px]">Ko hút thuốc</span></div>
+                    </div>
+                </div>
+
+                <div id="step3" class="wizard-step hidden space-y-5">
+                    <div><label class="block text-xs font-bold text-gray-600 mb-2">Giá ngày thường (VNĐ/đêm) *</label><input id="wizard-room-weekday-price" type="text" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none font-bold" placeholder="VD: 1.000.000"></div>
+                    <div><label class="block text-xs font-bold text-gray-600 mb-2">Giá cuối tuần (VNĐ/đêm)</label><input id="wizard-room-weekend-price" type="text" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none" placeholder="VD: 1.200.000"></div>
+                    <div><label class="block text-xs font-bold text-gray-600 mb-2">Số đêm tối thiểu</label><input id="wizard-room-min-nights" type="number" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-sm outline-none" value="1"></div>
+                </div>
+
+                <div id="step4" class="wizard-step hidden text-center py-10">
+                    <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6"><i class="fas fa-check"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Hoàn tất!</h3>
+                    <p class="text-gray-500">Phòng của bạn đã được thêm và đang chờ hệ thống duyệt.</p>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-gray-100 bg-white flex justify-between items-center">
+                <button id="btnPrev" onclick="prevStep()" class="hidden px-6 py-2.5 rounded-xl font-bold text-gray-600 bg-gray-50 hover:bg-gray-100 transition text-sm">Quay lại</button>
+                <div class="flex gap-2 mx-auto" id="stepIndicators">
+                    <div class="w-2 h-2 rounded-full bg-[#0d9488]"></div>
+                    <div class="w-2 h-2 rounded-full bg-gray-200"></div>
+                    <div class="w-2 h-2 rounded-full bg-gray-200"></div>
+                    <div class="w-2 h-2 rounded-full bg-gray-200"></div>
+                </div>
+                <button id="btnNext" onclick="nextStep()" class="px-6 py-2.5 rounded-xl font-bold text-white bg-[#0d9488] hover:bg-teal-700 transition shadow-md text-sm ml-auto">Tiếp tục</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC CHO MANAGE MODAL ---
+        function openManageModal() {
+            document.getElementById('manageRoomModal').classList.remove('hidden');
+            document.body.classList.add('modal-active');
+            switchManageTab('info');
+        }
+        function closeManageModal() {
+            document.getElementById('manageRoomModal').classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+        function switchManageTab(tabId) {
+            document.querySelectorAll('#manageRoomModal .tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-b-2', 'border-[#0d9488]', 'text-[#0d9488]');
+                btn.classList.add('text-gray-500');
+            });
+            event.currentTarget.classList.add('active', 'border-b-2', 'border-[#0d9488]', 'text-[#0d9488]');
+            event.currentTarget.classList.remove('text-gray-500');
+
+            document.querySelectorAll('#manageRoomModal .tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        // --- LOGIC CHO WIZARD MODAL ---
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function openWizard() {
+            currentStep = 1;
+            updateWizardUI();
+            document.getElementById('addRoomWizardModal').classList.remove('hidden');
+            document.body.classList.add('modal-active');
+        }
+        function closeWizard() {
+            document.getElementById('addRoomWizardModal').classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateWizardUI();
+            } else {
+                closeWizard(); // Finish
+            }
+        }
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateWizardUI();
+            }
+        }
+        function updateWizardUI() {
+            // Hiển thị Step Content
+            document.querySelectorAll('.wizard-step').forEach((el, index) => {
+                el.classList.toggle('hidden', index + 1 !== currentStep);
+                el.classList.toggle('block', index + 1 === currentStep);
+            });
+            
+            // Cập nhật text tiêu đề
+            const stepTitles = ["THÔNG TIN CƠ BẢN", "TIỆN NGHI", "GIÁ & QUY ĐỊNH", "HOÀN TẤT"];
+            document.getElementById('wizardStepText').innerText = `BƯỚC ${currentStep}/4: ${stepTitles[currentStep-1]}`;
+
+            // Ẩn hiện nút Prev
+            const btnPrev = document.getElementById('btnPrev');
+            btnPrev.classList.toggle('hidden', currentStep === 1 || currentStep === totalSteps);
+
+            // Đổi chữ nút Next
+            const btnNext = document.getElementById('btnNext');
+            if (currentStep === totalSteps) {
+                btnNext.innerText = "Xong";
+                btnNext.classList.replace('bg-[#0d9488]', 'bg-green-500');
+            } else {
+                btnNext.innerText = "Tiếp tục";
+                btnNext.classList.replace('bg-green-500', 'bg-[#0d9488]');
+            }
+
+            // Cập nhật chấm tròn báo hiệu (Indicators)
+            const indicators = document.getElementById('stepIndicators').children;
+            for (let i = 0; i < indicators.length; i++) {
+                indicators[i].className = i + 1 <= currentStep ? "w-2 h-2 rounded-full bg-[#0d9488]" : "w-2 h-2 rounded-full bg-gray-200";
+            }
+            document.getElementById('stepIndicators').classList.toggle('hidden', currentStep === totalSteps);
+        }
+
+        // Logic toggle Amenity Box
+        document.querySelectorAll('.amenity-box').forEach(box => {
+            box.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/owner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            await auth.guardDashboardAccess('chu_nha');
+        });
+    </script>
+</body>
+</html>

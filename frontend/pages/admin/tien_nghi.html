@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý tiện nghi</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body class="bg-[#f8fafc] text-gray-800">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-[#111827] flex flex-col justify-between hidden md:flex shrink-0 z-10 shadow-xl">
+
+            <div>
+
+                <div class="h-20 flex items-center px-6 border-b border-gray-800">
+
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-md flex items-center justify-center text-white mr-3">
+
+                        <i class="fas fa-shield-alt text-sm"></i>
+
+                    </div>
+
+                    <div>
+
+                        <div class="font-bold text-white text-lg leading-tight">
+                            StayHub
+                        </div>
+
+                        <div class="text-[10px] text-teal-400 font-bold uppercase tracking-widest">
+                            Admin Panel
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <nav class="p-4 space-y-1.5 mt-2">
+
+                    <a href="dashboard.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-chart-pie w-5 text-center"></i>
+
+                        Tổng quan
+
+                    </a>
+
+                    <a href="bookings.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-calendar-check w-5 text-center"></i>
+
+                        Quản lý đặt phòng
+
+                    </a>
+
+                    <a href="customers.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-users w-5 text-center"></i>
+
+                        Quản lý khách hàng
+
+                    </a>
+
+                    <a href="hosts.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+                        <i class="fas fa-user-tie w-5 text-center"></i>
+
+                        Quản lý chủ nhà
+
+                    </a>
+
+                    <a href="tien_nghi.html"
+                        class="flex items-center gap-3 px-4 py-3 bg-[#0d9488] text-white rounded-xl font-bold text-sm transition shadow-sm">
+
+                        <i class="fas fa-wifi w-5 text-center"></i>
+
+                        Quản lý tiện nghi
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <div class="p-4 border-t border-gray-800">
+
+                <div class="flex items-center gap-3 px-4 py-2 mb-3">
+
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Admin"
+                        class="w-10 h-10 rounded-full object-cover border border-gray-700">
+
+                    <div>
+
+                        <div class="text-sm font-bold text-white">
+                            Admin StayHub
+                        </div>
+
+                        <div class="text-[11px] text-gray-400 font-medium">
+                            admin@stayhub.vn
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="../guest/home.html"
+                    class="flex items-center gap-3 px-4 py-2.5 text-gray-400 hover:bg-gray-800 hover:text-red-400 rounded-xl font-medium text-sm transition">
+
+                    <i class="fas fa-sign-out-alt w-5 text-center"></i>
+
+                    Đăng xuất
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="flex-1 overflow-y-auto p-10">
+
+            <div class="max-w-5xl mx-auto">
+
+                <!-- HEADER -->
+                <div class="flex items-center justify-between mb-8">
+
+                    <div>
+
+                        <h1 class="text-3xl font-bold text-gray-900">
+                            Quản lý tiện nghi
+                        </h1>
+
+                        <p class="text-gray-500 mt-1">
+                            Danh sách tiện nghi hệ thống
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- FORM -->
+                <div class="bg-white p-5 rounded-2xl shadow mb-6">
+
+                    <div class="flex gap-4">
+
+                        <input
+                            id="tenTienNghi"
+                            type="text"
+                            placeholder="Tên tiện nghi"
+                            class="flex-1 border border-gray-200 rounded-xl p-3 outline-none">
+
+                        <button
+                            onclick="themTienNghi()"
+                            class="w-60 bg-[#0d9488] hover:bg-[#0f766e] text-white rounded-xl font-bold py-3">
+
+                            Thêm tiện nghi
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- SEARCH -->
+                <div class="bg-white p-5 rounded-2xl shadow mb-6">
+
+                    <div class="relative">
+
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                        <input
+                            id="searchTienNghi"
+                            type="text"
+                            placeholder="Tìm kiếm tiện nghi..."
+                            class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl outline-none">
+
+                    </div>
+
+                </div>
+
+                <!-- LIST -->
+                <div
+                    id="danhSachTienNghi"
+                    class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        const API_URL =
+            "https://backe.thientammedical.io.vn/api/admin/tien_nghi";
+
+        $(document).ready(function () {
+
+            loadTienNghi();
+
+        });
+
+        $("#searchTienNghi").keyup(function () {
+
+            const keyword =
+                $(this).val().toLowerCase();
+
+            $(".tien-nghi-item").filter(function () {
+
+                $(this).toggle(
+
+                    $(this)
+                        .text()
+                        .toLowerCase()
+                        .indexOf(keyword) > -1
+
+                );
+
+            });
+
+        });
+
+        function loadTienNghi() {
+
+            $.ajax({
+
+                url:
+                    API_URL + "/danh_sach.php",
+
+                type: "GET",
+
+                success: function (result) {
+
+                    let html = "";
+
+                    result.data.forEach(item => {
+
+                        html += `
+
+                        <div
+                        class="tien-nghi-item bg-white rounded-3xl shadow border border-gray-100 p-6">
+
+                            <div class="flex items-center justify-between">
+
+                                <div class="flex items-center gap-4">
+
+                                    <div
+                                    class="w-14 h-14 rounded-2xl bg-teal-50 text-[#0d9488] flex items-center justify-center font-bold text-lg uppercase">
+
+                                        ${item.ten_tien_nghi
+                                            .split(" ")//chuoi khoảng trắng
+                                            .map(word => word.charAt(0))
+                                            .join("")
+                                            .substring(0, 2)}
+
+                                    </div>
+
+                                    <div
+                                    class="font-bold text-lg text-gray-900 whitespace-nowrap">
+
+                                        ${item.ten_tien_nghi}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="flex gap-2">
+
+                                    <button
+                                    onclick="suaTienNghi(
+                                        ${item.id},
+                                        '${item.ten_tien_nghi}'
+                                    )"
+                                    class="bg-yellow-400 hover:bg-yellow-500 text-white w-12 h-12 rounded-xl">
+
+                                        <i class="fas fa-pen"></i>
+
+                                    </button>
+
+                                    <button
+                                    onclick="xoaTienNghi(${item.id})"
+                                    class="bg-red-500 hover:bg-red-600 text-white w-12 h-12 rounded-xl">
+
+                                        <i class="fas fa-trash"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        `;
+
+                    });
+
+                    $("#danhSachTienNghi").html(html);
+
+                }
+
+            });
+
+        }
+
+        function themTienNghi() {
+
+            const ten_tien_nghi =
+                $("#tenTienNghi").val();// lưu theo value
+
+            if (
+                ten_tien_nghi.trim() === ""// xóa khoảng trắng rổng
+            ) {
+
+                alert("Vui lòng nhập tên tiện nghi");
+
+                return;
+
+            }
+
+            $.ajax({
+
+                url:
+                    API_URL + "/them.php",
+
+                type: "POST",
+
+                contentType: "application/json",
+
+                data: JSON.stringify({
+
+                    ten_tien_nghi,
+                    bieu_tuong: "fas fa-check"
+
+                }),
+
+                success: function (result) {
+
+                    alert(result.message);
+
+                    if (result.success) {
+
+                        loadTienNghi();
+
+                        $("#tenTienNghi").val("");
+
+                    }
+
+                }
+
+            });
+
+        }
+
+        function xoaTienNghi(id) {
+
+            if (confirm("Bạn có chắc muốn xóa?")) {
+
+                $.ajax({
+
+                    url:
+                        API_URL + "/xoa.php?id=" + id,
+
+                    type: "GET",
+
+                    success: function (result) {
+
+                        if (result.success) {
+
+                            loadTienNghi();
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+        }
+
+        function suaTienNghi(id, tenCu) {
+
+            const tenMoi =
+                prompt(
+                    "Nhập tên tiện nghi mới:",
+                    tenCu
+                );
+
+            if (
+                tenMoi == null ||
+                tenMoi.trim() === ""
+            ) {
+
+                return;
+
+            }
+
+            $.ajax({
+
+                url:
+                    API_URL + "/sua.php?id=" + id,
+
+                type: "POST",
+
+                contentType: "application/json",
+
+                data: JSON.stringify({
+
+                    ten_tien_nghi: tenMoi
+
+                }),
+
+                success: function (result) {
+
+                    alert(result.message);
+
+                    if (result.success) {
+
+                        loadTienNghi();
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

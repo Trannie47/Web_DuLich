@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ưu Đãi Đặc Biệt - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body class="bg-white text-gray-800 antialiased font-['Inter'] relative">
+
+    <div id="header"></div>
+
+    <section class="hero-gradient py-16 text-center text-white px-4">
+        <div
+            class="inline-block bg-white/20 backdrop-blur border border-white/30 px-5 py-1.5 rounded-full text-sm font-medium tracking-wide mb-6">
+            <i class="fas fa-bolt text-yellow-300 mr-2"></i> Ưu đãi có hạn - Đừng bỏ lỡ!
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Ưu Đãi Đặc Biệt</h1>
+        <p class="text-base md:text-lg text-teal-50 max-w-2xl mx-auto mb-10">Tiết kiệm đến 50% cho kỳ nghỉ tiếp theo của
+            bạn. Flash sale, voucher giảm giá và combo deal đang chờ đón!</p>
+
+        <div
+            class="max-w-3xl mx-auto bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+            <div class="text-left flex-1">
+                <h3 class="text-xl font-bold text-yellow-300 flex items-center gap-2 mb-1">
+                    <i class="fas fa-bolt"></i> Flash Sale Cuối Tuần
+                </h3>
+                <p class="text-sm text-teal-50 opacity-90">Giảm đến 50% - Chỉ còn</p>
+
+                <div class="flex items-center gap-4 mt-6 w-full max-w-[200px]">
+                    <div
+                        class="bg-white text-gray-800 rounded-lg px-4 py-2.5 font-bold flex items-center gap-2 flex-1 shadow-sm">
+                        <i class="far fa-copy text-gray-400"></i> WEEKEND50
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-4">
+                <div class="flex items-center gap-2 md:gap-4 text-3xl md:text-4xl font-bold">
+                    <div class="flex flex-col items-center">
+                        <span id="days">05</span>
+                        <span class="text-[10px] uppercase font-normal opacity-80 mt-1">Ngày</span>
+                    </div>
+                    <span class="pb-4">:</span>
+                    <div class="flex flex-col items-center">
+                        <span id="hours">04</span>
+                        <span class="text-[10px] uppercase font-normal opacity-80 mt-1">Giờ</span>
+                    </div>
+                    <span class="pb-4">:</span>
+                    <div class="flex flex-col items-center">
+                        <span id="minutes">56</span>
+                        <span class="text-[10px] uppercase font-normal opacity-80 mt-1">Phút</span>
+                    </div>
+                    <span class="pb-4">:</span>
+                    <div class="flex flex-col items-center">
+                        <span id="seconds">57</span>
+                        <span class="text-[10px] uppercase font-normal opacity-80 mt-1">Giây</span>
+                    </div>
+                </div>
+                <a href="booking.html"
+                    class="bg-white text-[#0d9488] font-bold px-6 py-2.5 rounded-lg w-full text-center hover:bg-gray-50 transition shadow-sm mt-2">
+                    Đặt phòng ngay
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <div class="flex gap-4 mb-12 overflow-x-auto hide-scroll pb-2 justify-center">
+            <button
+                class="bg-[#0d9488] text-white px-6 py-2 rounded-full text-sm font-medium shadow-sm flex items-center gap-2 whitespace-nowrap"><i
+                    class="fas fa-th-large"></i> Tất cả ưu đãi</button>
+            <button
+                class="bg-gray-100 text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full text-sm font-medium transition flex items-center gap-2 whitespace-nowrap"><i
+                    class="fas fa-bolt"></i> Flash Sale</button>
+            <button
+                class="bg-gray-100 text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full text-sm font-medium transition flex items-center gap-2 whitespace-nowrap"><i
+                    class="fas fa-ticket-alt"></i> Mã giảm giá</button>
+            <button
+                class="bg-gray-100 text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full text-sm font-medium transition flex items-center gap-2 whitespace-nowrap"><i
+                    class="fas fa-gift"></i> Combo deal</button>
+        </div>
+
+        <div class="mb-20">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-teal-50 text-[#0d9488] rounded-xl flex items-center justify-center shadow-sm">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Mã Ưu Đãi Đang Hoạt Động</h2>
+            </div>
+            <p class="text-gray-500 mb-8 ml-14">Sao chép mã và áp dụng khi đặt phòng</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-[#ff6b6b] to-[#ff4757] rounded-3xl p-6 text-white relative card-hover flex flex-col justify-between"
+                    onclick="openModal('WEEKEND50')" style="cursor: pointer;">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-white/20 px-3 py-1.5 rounded-lg font-bold text-xl">% -50%</div>
+                            <div class="bg-white/20 px-3 py-1 rounded-full text-xs font-medium backdrop-blur">Nổi bật
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Flash Sale Cuối Tuần</h3>
+                        <p class="text-sm opacity-90 mb-6">Giảm đến 50% cho đặt phòng cuối tuần</p>
+                    </div>
+                    <div>
+                        <div class="bg-white/20 backdrop-blur rounded-xl p-3 flex justify-between items-center mb-4">
+                            <div>
+                                <div class="text-[10px] uppercase opacity-80 mb-0.5">Mã giảm giá</div>
+                                <div class="font-bold text-lg">WEEKEND50</div>
+                            </div>
+                            <button onclick="event.stopPropagation(); copyCode('WEEKEND50')"
+                                class="bg-white/20 hover:bg-white/30 p-2 rounded-lg text-sm transition flex items-center gap-1.5"><i
+                                    class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                        <div class="flex justify-between text-xs opacity-90">
+                            <span>Hết hạn: 29/4/2026</span>
+                            <span>Flash Sale</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#2dd4bf] to-[#0f766e] rounded-3xl p-6 text-white relative card-hover flex flex-col justify-between"
+                    onclick="openModal('NEWBIE30')" style="cursor: pointer;">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-white/20 px-3 py-1.5 rounded-lg font-bold text-xl">% -30%</div>
+                            <div class="bg-white/20 px-3 py-1 rounded-full text-xs font-medium backdrop-blur">Nổi bật
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Ưu đãi thành viên mới</h3>
+                        <p class="text-sm opacity-90 mb-6">Giảm 30% cho lần đặt phòng đầu tiên</p>
+                    </div>
+                    <div>
+                        <div class="bg-white/20 backdrop-blur rounded-xl p-3 flex justify-between items-center mb-4">
+                            <div>
+                                <div class="text-[10px] uppercase opacity-80 mb-0.5">Mã giảm giá</div>
+                                <div class="font-bold text-lg">NEWBIE30</div>
+                            </div>
+                            <button onclick="event.stopPropagation(); copyCode('NEWBIE30')"
+                                class="bg-white/20 hover:bg-white/30 p-2 rounded-lg text-sm transition flex items-center gap-1.5"><i
+                                    class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                        <div class="flex justify-between text-xs opacity-90">
+                            <span>Hết hạn: 30/6/2026</span>
+                            <span>Voucher</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#fbbf24] to-[#d97706] rounded-3xl p-6 text-white relative card-hover flex flex-col justify-between"
+                    onclick="openModal('SUMMER25')" style="cursor: pointer;">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-white/20 px-3 py-1.5 rounded-lg font-bold text-xl">% -25%</div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Combo Du Lịch Hè</h3>
+                        <p class="text-sm opacity-90 mb-6">Đặt 3 đêm tặng 1 đêm + voucher ăn uống</p>
+                    </div>
+                    <div>
+                        <div class="bg-white/20 backdrop-blur rounded-xl p-3 flex justify-between items-center mb-4">
+                            <div>
+                                <div class="text-[10px] uppercase opacity-80 mb-0.5">Mã giảm giá</div>
+                                <div class="font-bold text-lg">SUMMER25</div>
+                            </div>
+                            <button onclick="event.stopPropagation(); copyCode('SUMMER25')"
+                                class="bg-white/20 hover:bg-white/30 p-2 rounded-lg text-sm transition flex items-center gap-1.5"><i
+                                    class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                        <div class="flex justify-between text-xs opacity-90">
+                            <span>Hết hạn: 31/8/2026</span>
+                            <span>Combo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#a855f7] to-[#7e22ce] rounded-3xl p-6 text-white relative card-hover flex flex-col justify-between"
+                    onclick="openModal('LASTMIN20')" style="cursor: pointer;">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-white/20 px-3 py-1.5 rounded-lg font-bold text-xl">% -20%</div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Giảm giá phút chót</h3>
+                        <p class="text-sm opacity-90 mb-6">Đặt trong 24h tới giảm thêm 20%</p>
+                    </div>
+                    <div>
+                        <div class="bg-white/20 backdrop-blur rounded-xl p-3 flex justify-between items-center mb-4">
+                            <div>
+                                <div class="text-[10px] uppercase opacity-80 mb-0.5">Mã giảm giá</div>
+                                <div class="font-bold text-lg">LASTMIN20</div>
+                            </div>
+                            <button onclick="event.stopPropagation(); copyCode('LASTMIN20')"
+                                class="bg-white/20 hover:bg-white/30 p-2 rounded-lg text-sm transition flex items-center gap-1.5"><i
+                                    class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                        <div class="flex justify-between text-xs opacity-90">
+                            <span>Hết hạn: 29/4/2026</span>
+                            <span>Flash Sale</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#38bdf8] to-[#0284c7] rounded-3xl p-6 text-white relative card-hover flex flex-col justify-between"
+                    onclick="openModal('FAMILY15')" style="cursor: pointer;">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-white/20 px-3 py-1.5 rounded-lg font-bold text-xl">% -15%</div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Ưu đãi gia đình</h3>
+                        <p class="text-sm opacity-90 mb-6">Giảm 15% cho đoàn từ 4 người trở lên</p>
+                    </div>
+                    <div>
+                        <div class="bg-white/20 backdrop-blur rounded-xl p-3 flex justify-between items-center mb-4">
+                            <div>
+                                <div class="text-[10px] uppercase opacity-80 mb-0.5">Mã giảm giá</div>
+                                <div class="font-bold text-lg">FAMILY15</div>
+                            </div>
+                            <button onclick="event.stopPropagation(); copyCode('FAMILY15')"
+                                class="bg-white/20 hover:bg-white/30 p-2 rounded-lg text-sm transition flex items-center gap-1.5"><i
+                                    class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                        <div class="flex justify-between text-xs opacity-90">
+                            <span>Hết hạn: 31/12/2026</span>
+                            <span>Voucher</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#f43f5e] to-[#be123c] rounded-3xl p-6 text-white relative card-hover flex flex-col justify-between"
+                    onclick="openModal('FLAT299')" style="cursor: pointer;">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-white/20 px-3 py-1.5 rounded-lg font-bold text-xl">% -40%</div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Deal đồng giá</h3>
+                        <p class="text-sm opacity-90 mb-6">Hàng trăm phòng đồng giá chỉ từ 299K/đêm</p>
+                    </div>
+                    <div>
+                        <div class="bg-white/20 backdrop-blur rounded-xl p-3 flex justify-between items-center mb-4">
+                            <div>
+                                <div class="text-[10px] uppercase opacity-80 mb-0.5">Mã giảm giá</div>
+                                <div class="font-bold text-lg">FLAT299</div>
+                            </div>
+                            <button onclick="event.stopPropagation(); copyCode('FLAT299')"
+                                class="bg-white/20 hover:bg-white/30 p-2 rounded-lg text-sm transition flex items-center gap-1.5"><i
+                                    class="far fa-copy"></i> Sao chép</button>
+                        </div>
+                        <div class="flex justify-between text-xs opacity-90">
+                            <span>Hết hạn: 15/5/2026</span>
+                            <span>Combo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-gray-100 my-16">
+
+        <div class="mb-20">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center shadow-sm">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Phòng Đang Giảm Giá</h2>
+            </div>
+            <p class="text-gray-500 mb-8 ml-14">Nhanh tay đặt trước khi hết chỗ</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover flex flex-col shadow-sm">
+                    <div class="relative h-56 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-[#f43f5e] text-white text-xs font-bold px-2 py-1 rounded">
+                            -50%</div>
+                        <div
+                            class="absolute top-3 right-3 bg-white text-gray-800 text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Villa</div>
+                        <div
+                            class="absolute bottom-3 right-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                            <i class="far fa-clock"></i> Còn 2 ngày
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                            <span><i class="fas fa-map-marker-alt text-gray-400"></i> Đà Nẵng</span>
+                            <span><i class="far fa-user text-gray-400"></i> 6 khách</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight mb-2">Ocean View Villa Đà Nẵng</h3>
+                        <div class="text-xs text-gray-500 mb-4"><i class="fas fa-star text-yellow-400"></i> <span
+                                class="font-bold text-gray-800">4.9</span> (128 đánh giá)</div>
+                        <div class="mt-auto flex justify-between items-end">
+                            <div>
+                                <div class="text-xs text-gray-400 line-through mb-0.5">2.800.000 ₫</div>
+                                <div class="text-xl font-bold text-[#f43f5e]">1.400.000 ₫</div>
+                                <div class="text-[10px] text-gray-400">/đêm</div>
+                            </div>
+                            <a href="booking.html"
+                                class="bg-[#0d9488] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-700 transition text-sm shadow-sm">Đặt
+                                ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover flex flex-col shadow-sm">
+                    <div class="relative h-56 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-[#f43f5e] text-white text-xs font-bold px-2 py-1 rounded">
+                            -30%</div>
+                        <div
+                            class="absolute top-3 right-3 bg-white text-gray-800 text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Homestay</div>
+                        <div
+                            class="absolute bottom-3 right-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                            <i class="far fa-clock"></i> Còn 30 ngày
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                            <span><i class="fas fa-map-marker-alt text-gray-400"></i> Hội An</span>
+                            <span><i class="far fa-user text-gray-400"></i> 4 khách</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight mb-2">Hoi An Heritage Homestay</h3>
+                        <div class="text-xs text-gray-500 mb-4"><i class="fas fa-star text-yellow-400"></i> <span
+                                class="font-bold text-gray-800">4.7</span> (89 đánh giá)</div>
+                        <div class="mt-auto flex justify-between items-end">
+                            <div>
+                                <div class="text-xs text-gray-400 line-through mb-0.5">1.200.000 ₫</div>
+                                <div class="text-xl font-bold text-[#f43f5e]">840.000 ₫</div>
+                                <div class="text-[10px] text-gray-400">/đêm</div>
+                            </div>
+                            <a href="booking.html"
+                                class="bg-[#0d9488] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-700 transition text-sm shadow-sm">Đặt
+                                ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover flex flex-col shadow-sm">
+                    <div class="relative h-56 bg-gray-200 overflow-hidden">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdaTg_tx8hYPYbkJ7s3MGBTK1N1LbbLIQs1A&s"
+                            class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-[#f43f5e] text-white text-xs font-bold px-2 py-1 rounded">
+                            -25%</div>
+                        <div
+                            class="absolute top-3 right-3 bg-white text-gray-800 text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Căn hộ</div>
+                        <div
+                            class="absolute bottom-3 right-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                            <i class="far fa-clock"></i> Còn 90 ngày
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                            <span><i class="fas fa-map-marker-alt text-gray-400"></i> TP. Hồ Chí Minh</span>
+                            <span><i class="far fa-user text-gray-400"></i> 3 khách</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight mb-2">Saigon Central Apartment</h3>
+                        <div class="text-xs text-gray-500 mb-4"><i class="fas fa-star text-yellow-400"></i> <span
+                                class="font-bold text-gray-800">4.6</span> (203 đánh giá)</div>
+                        <div class="mt-auto flex justify-between items-end">
+                            <div>
+                                <div class="text-xs text-gray-400 line-through mb-0.5">1.500.000 ₫</div>
+                                <div class="text-xl font-bold text-[#f43f5e]">1.125.000 ₫</div>
+                                <div class="text-[10px] text-gray-400">/đêm</div>
+                            </div>
+                            <a href="booking.html"
+                                class="bg-[#0d9488] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-700 transition text-sm shadow-sm">Đặt
+                                ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover flex flex-col shadow-sm">
+                    <div class="relative h-56 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-[#f43f5e] text-white text-xs font-bold px-2 py-1 rounded">
+                            -20%</div>
+                        <div
+                            class="absolute top-3 right-3 bg-white text-gray-800 text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Resort</div>
+                        <div
+                            class="absolute bottom-3 right-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                            <i class="far fa-clock"></i> Còn 1 ngày
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                            <span><i class="fas fa-map-marker-alt text-gray-400"></i> Đà Lạt</span>
+                            <span><i class="far fa-user text-gray-400"></i> 5 khách</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight mb-2">Da Lat Pine Hill Resort</h3>
+                        <div class="text-xs text-gray-500 mb-4"><i class="fas fa-star text-yellow-400"></i> <span
+                                class="font-bold text-gray-800">4.8</span> (156 đánh giá)</div>
+                        <div class="mt-auto flex justify-between items-end">
+                            <div>
+                                <div class="text-xs text-gray-400 line-through mb-0.5">2.200.000 ₫</div>
+                                <div class="text-xl font-bold text-[#f43f5e]">1.760.000 ₫</div>
+                                <div class="text-[10px] text-gray-400">/đêm</div>
+                            </div>
+                            <a href="booking.html"
+                                class="bg-[#0d9488] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-700 transition text-sm shadow-sm">Đặt
+                                ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover flex flex-col shadow-sm">
+                    <div class="relative h-56 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-[#f43f5e] text-white text-xs font-bold px-2 py-1 rounded">
+                            -40%</div>
+                        <div
+                            class="absolute top-3 right-3 bg-white text-gray-800 text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Bungalow</div>
+                        <div
+                            class="absolute bottom-3 right-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                            <i class="far fa-clock"></i> Còn 15 ngày
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                            <span><i class="fas fa-map-marker-alt text-gray-400"></i> Phú Quốc</span>
+                            <span><i class="far fa-user text-gray-400"></i> 2 khách</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight mb-2">Phu Quoc Beach Bungalow</h3>
+                        <div class="text-xs text-gray-500 mb-4"><i class="fas fa-star text-yellow-400"></i> <span
+                                class="font-bold text-gray-800">4.5</span> (74 đánh giá)</div>
+                        <div class="mt-auto flex justify-between items-end">
+                            <div>
+                                <div class="text-xs text-gray-400 line-through mb-0.5">1.800.000 ₫</div>
+                                <div class="text-xl font-bold text-[#f43f5e]">1.080.000 ₫</div>
+                                <div class="text-[10px] text-gray-400">/đêm</div>
+                            </div>
+                            <a href="booking.html"
+                                class="bg-[#0d9488] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-700 transition text-sm shadow-sm">Đặt
+                                ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover flex flex-col shadow-sm">
+                    <div class="relative h-56 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-[#f43f5e] text-white text-xs font-bold px-2 py-1 rounded">
+                            -40%</div>
+                        <div
+                            class="absolute top-3 right-3 bg-white text-gray-800 text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Khách sạn</div>
+                        <div
+                            class="absolute bottom-3 right-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                            <i class="far fa-clock"></i> Còn 15 ngày
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                            <span><i class="fas fa-map-marker-alt text-gray-400"></i> Nha Trang</span>
+                            <span><i class="far fa-user text-gray-400"></i> 4 khách</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight mb-2">Nha Trang Seafront Hotel</h3>
+                        <div class="text-xs text-gray-500 mb-4"><i class="fas fa-star text-yellow-400"></i> <span
+                                class="font-bold text-gray-800">4.4</span> (312 đánh giá)</div>
+                        <div class="mt-auto flex justify-between items-end">
+                            <div>
+                                <div class="text-xs text-gray-400 line-through mb-0.5">1.600.000 ₫</div>
+                                <div class="text-xl font-bold text-[#f43f5e]">960.000 ₫</div>
+                                <div class="text-[10px] text-gray-400">/đêm</div>
+                            </div>
+                            <a href="booking.html"
+                                class="bg-[#0d9488] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-700 transition text-sm shadow-sm">Đặt
+                                ngay</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="py-16 text-center max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-12">Cách Sử Dụng Ưu Đãi</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="relative flex flex-col items-center">
+                        <div class="step-number-bg">01</div>
+                        <div
+                            class="w-16 h-16 bg-white border border-gray-100 rounded-full flex items-center justify-center text-2xl text-[#0d9488] shadow-sm mb-4 relative z-10">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2 relative z-10">Chọn ưu đãi</h4>
+                        <p class="text-sm text-gray-500 relative z-10">Duyệt qua các mã giảm giá và chọn ưu đãi phù hợp
+                            nhất cho bạn.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center">
+                        <div class="step-number-bg">02</div>
+                        <div
+                            class="w-16 h-16 bg-white border border-gray-100 rounded-full flex items-center justify-center text-2xl text-amber-400 shadow-sm mb-4 relative z-10">
+                            <i class="far fa-copy"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2 relative z-10">Sao chép mã</h4>
+                        <p class="text-sm text-gray-500 relative z-10">Nhấn nút sao chép để lưu mã giảm giá vào
+                            clipboard của bạn.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center">
+                        <div class="step-number-bg">03</div>
+                        <div
+                            class="w-16 h-16 bg-white border border-gray-100 rounded-full flex items-center justify-center text-2xl text-green-500 shadow-sm mb-4 relative z-10">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2 relative z-10">Áp dụng khi đặt</h4>
+                        <p class="text-sm text-gray-500 relative z-10">Dán mã vào ô "Mã giảm giá" khi thanh toán để nhận
+                            ưu đãi.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="bg-gray-50 pt-16">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <div
+                class="w-14 h-14 bg-white border border-teal-100 text-[#0d9488] rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                <i class="far fa-bell text-xl"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-4 text-gray-900">Đừng Bỏ Lỡ Ưu Đãi Mới Nhất</h2>
+            <p class="text-gray-500 text-sm mb-8">Đăng ký nhận thông báo để là người đầu tiên biết về flash sale và
+                voucher giảm giá.</p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-16">
+                <input type="email" placeholder="Nhập email của bạn"
+                    class="flex-1 bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#0d9488] transition shadow-sm"
+                    required>
+                <button type="submit"
+                    class="bg-[#0d9488] hover:bg-teal-700 text-white px-6 py-3 rounded-lg text-sm font-bold transition shadow-sm whitespace-nowrap">Đăng
+                    ký ngay</button>
+            </form>
+        </div>
+
+        <div class="bg-gray-50 pt-16 mt-8">
+            <div id="footer"></div>
+        </div>
+
+
+    </div>
+
+    <div id="dealModal" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+
+        <div
+            class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scrollbar relative z-10 transform transition-all shadow-2xl m-4 flex flex-col">
+            <div
+                class="p-6 md:p-8 border-b border-gray-100 flex justify-between items-start sticky top-0 bg-white/95 backdrop-blur z-20">
+                <div>
+                    <div
+                        class="inline-block bg-red-100 text-red-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                        Deal HOT</div>
+                    <h2 class="text-2xl font-bold text-gray-900" id="modalTitle">Chi tiết ưu đãi</h2>
+                </div>
+                <button onclick="closeModal()"
+                    class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-red-100 hover:text-red-500 transition">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <div class="mb-8">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-list-ul text-[#0d9488]"></i> Điều kiện áp dụng
+                    </h3>
+                    <ul class="space-y-3 text-sm text-gray-600 bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-teal-500 mt-0.5"></i>
+                            <span>Chỉ áp dụng cho các khách hàng đặt phòng trực tiếp qua nền tảng StayHub.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-teal-500 mt-0.5"></i>
+                            <span>Mã giảm giá không có giá trị quy đổi thành tiền mặt.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-teal-500 mt-0.5"></i>
+                            <span>Mỗi tài khoản chỉ được sử dụng mã 01 lần duy nhất trong suốt thời gian diễn ra chương
+                                trình.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-hotel text-[#0d9488]"></i> Danh sách phòng áp dụng
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div
+                            class="bg-white border border-gray-200 rounded-2xl p-3 flex gap-4 hover:border-[#0d9488] transition cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                class="w-20 h-20 rounded-xl object-cover">
+                            <div class="flex-1 flex flex-col justify-center">
+                                <h4 class="font-bold text-gray-900 text-sm line-clamp-1 mb-1">Ocean View Villa</h4>
+                                <div class="text-xs text-gray-500 mb-2"><i class="fas fa-star text-yellow-400 mr-1"></i>
+                                    4.9 (128)</div>
+                                <span class="text-xs font-bold text-[#0d9488]">Xem ngay <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white border border-gray-200 rounded-2xl p-3 flex gap-4 hover:border-[#0d9488] transition cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                class="w-20 h-20 rounded-xl object-cover">
+                            <div class="flex-1 flex flex-col justify-center">
+                                <h4 class="font-bold text-gray-900 text-sm line-clamp-1 mb-1">Heritage Homestay</h4>
+                                <div class="text-xs text-gray-500 mb-2"><i class="fas fa-star text-yellow-400 mr-1"></i>
+                                    4.7 (89)</div>
+                                <span class="text-xs font-bold text-[#0d9488]">Xem ngay <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8 border-t border-gray-100 bg-gray-50 rounded-b-3xl flex justify-between items-center">
+                <div class="bg-white px-4 py-2 border border-gray-200 rounded-lg text-sm font-bold text-gray-800 tracking-wider shadow-sm"
+                    id="modalCodeDisplay">CODE</div>
+                <button onclick="copyCodeFromModal()"
+                    class="bg-[#0d9488] hover:bg-teal-700 text-white px-6 py-2.5 rounded-xl font-bold transition shadow-md flex items-center gap-2">
+                    <i class="far fa-copy"></i> Sao chép & Dùng ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>
+        function initNavbar() {
+            const btn = document.getElementById("menu-btn");
+            const menu = document.getElementById("mobile-menu");
+
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    menu.classList.toggle("hidden");
+                });
+            }
+        }
+
+        fetch("../../components/header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+                initNavbar();
+                auth.updateNavBar();
+            });
+
+        fetch("../../components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+
+        // Copy Code Function
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                alert("Đã sao chép mã: " + code);
+            });
+        }
+
+        function copyCodeFromModal() {
+            let code = document.getElementById('modalCodeDisplay').innerText;
+            copyCode(code);
+            closeModal();
+        }
+
+        // Modal Functions
+        function openModal(dealId) {
+            let title = "Chi tiết ưu đãi";
+            if (dealId === 'WEEKEND50') title = "Flash Sale Cuối Tuần - 50%";
+            if (dealId === 'NEWBIE30') title = "Ưu đãi thành viên mới - 30%";
+            if (dealId === 'SUMMER25') title = "Combo Du Lịch Hè - 25%";
+            if (dealId === 'LASTMIN20') title = "Giảm giá phút chót - 20%";
+            if (dealId === 'FAMILY15') title = "Ưu đãi gia đình - 15%";
+            if (dealId === 'FLAT299') title = "Deal đồng giá - 40%";
+
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalCodeDisplay').innerText = dealId;
+
+            document.getElementById('dealModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('dealModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Countdown Timer Logic
+        let time = 5 * 24 * 3600 + 4 * 3600 + 56 * 60 + 57;
+        setInterval(() => {
+            if (time <= 0) return;
+            time--;
+
+            let d = Math.floor(time / (24 * 3600));
+            let h = Math.floor((time % (24 * 3600)) / 3600);
+            let m = Math.floor((time % 3600) / 60);
+            let s = time % 60;
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }, 1000);
+
+        fetch("../../components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+                loadLeafletScript(initLeafletMap);
+            });
+
+        function loadLeafletScript(callback) {
+
+            if (typeof L !== "undefined") {
+                callback();
+                return;
+            }
+
+            const script = document.createElement("script");
+
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+
+            script.onload = callback;
+
+            document.body.appendChild(script);
+        }
+
+
+        // Init Map
+        function initLeafletMap() {
+
+            const mapContainer = document.getElementById("map");
+
+            if (!mapContainer) return;
+
+            const map = L.map("map").setView([10.7380025,106.6752572], 15);
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: "© OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+            L.marker([10.7380025,106.6752572])
+                .addTo(map)
+                .bindPopup("StayHub")
+                .openPopup();
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý khách hàng - Admin - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body class="bg-[#f8fafc] text-gray-800 antialiased font-['Inter']">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside class="w-64 bg-[#111827] flex flex-col justify-between hidden md:flex shrink-0 z-10 shadow-xl">
+            <div>
+                <div class="h-20 flex items-center px-6 border-b border-gray-800">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-md flex items-center justify-center text-white mr-3">
+                        <i class="fas fa-shield-alt text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-lg leading-tight">StayHub</div>
+                        <div class="text-[10px] text-teal-400 font-bold uppercase tracking-widest">Admin Panel</div>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-1.5 mt-2">
+                    <a href="dashboard.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-chart-pie w-5 text-center"></i> Tổng quan
+                    </a>
+                    <a href="bookings.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-calendar-check w-5 text-center"></i> Quản lý đặt phòng
+                    </a>
+                    <a href="customers.html"
+                        class="flex items-center gap-3 px-4 py-3 bg-[#0d9488] text-white rounded-xl font-bold text-sm transition shadow-sm">
+                        <i class="fas fa-users w-5 text-center"></i> Quản lý khách hàng
+                    </a>
+                    <a href="hosts.html"
+                        class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+                        <i class="fas fa-user-tie w-5 text-center"></i> Quản lý chủ nhà
+                    </a>
+
+                    <a href="tien_nghi.html"
+class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl font-medium text-sm transition">
+
+    <i class="fas fa-wifi w-5 text-center"></i>
+
+    Quản lý tiện nghi
+
+</a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-gray-800">
+                <div class="flex items-center gap-3 px-4 py-2 mb-3">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Admin" class="w-10 h-10 rounded-full object-cover border border-gray-700">
+                    <div>
+                        <div class="text-sm font-bold text-white">Admin StayHub</div>
+                        <div class="text-[11px] text-gray-400 font-medium">admin@stayhub.vn</div>
+                    </div>
+                </div>
+                <a href="../guest/home.html"
+                    class="flex items-center gap-3 px-4 py-2.5 text-gray-400 hover:bg-gray-800 hover:text-red-400 rounded-xl font-medium text-sm transition">
+
+                    <i class="fas fa-sign-out-alt w-5 text-center"></i>
+
+                    Đăng xuất
+
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10 relative">
+            <div class="max-w-6xl mx-auto">
+
+                <div class="flex items-start justify-between mb-8">
+
+                    <div>
+
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                            <span>StayHub</span>
+                            <i class="fas fa-chevron-right text-[8px]"></i>
+                            <span class="text-gray-600 font-medium">admin/customers</span>
+                        </div>
+
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">
+                            Quản lý khách hàng
+                        </h1>
+
+                        <p class="text-gray-500 text-sm">
+                            Danh sách tất cả du khách sử dụng StayHub
+                        </p>
+
+                    </div>
+
+                    <button onclick="openAddCustomerModal()" class="mr-8 mt-2 w-14 h-14 rounded-2xl bg-white border-2 border-[#0d9488] 
+        text-[#0d9488] flex items-center justify-center shadow-sm 
+        hover:bg-[#0d9488] hover:text-white transition duration-300">
+
+                        <i class="fas fa-plus text-xl"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-gray-900"><span id="totalCustomers">6</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase mt-1">Tổng khách hàng</div>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-xl">
+                            <i class="far fa-user"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-green-500"><span id="activeCustomers">5</span>
+                            </div>
+                            <div class="text-xs font-bold text-gray-400 uppercase mt-1">Đang hoạt động</div>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-green-50 text-green-500 flex items-center justify-center text-xl">
+                            <i class="far fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-red-500"><span id="lockedCustomers">1</span></div>
+                            <div class="text-xs font-bold text-gray-400 uppercase mt-1">Bị tạm khóa</div>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-xl">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm mb-6 flex gap-4">
+
+                    <div class="relative flex-1">
+
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input id="searchCustomer" type="text" placeholder="Tìm theo tên, email, SĐT..."
+                            class="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none">
+                    </div>
+
+                    <select id="statusFilter" onchange="filterCustomers()"
+                        class="px-4 py-2.5 bg-white border border-[#0d9488] rounded-xl text-sm outline-none">
+
+                        <option value="all">
+                            Tất cả trạng thái
+                        </option>
+
+                        <option value="1">
+                            Hoạt động
+                        </option>
+
+                        <option value="0">
+                            Tạm khóa
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[1000px]">
+                            <thead>
+                                <tr class="bg-gray-50/50 border-b border-gray-100">
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Khách hàng</th>
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Email</th>
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Số điện thoại</th>
+                                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                        Tham gia</th>
+                                    <th
+                                        class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-center">
+                                        Đặt phòng</th>
+                                    <th
+                                        class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-right">
+                                        Chi tiêu</th>
+                                    <th
+                                        class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-center">
+                                        Trạng thái</th>
+                                    <th
+                                        class="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-right">
+                                        Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerTableBody" class="divide-y divide-gray-50">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL THÊM KHÁCH HÀNG -->
+    <div id="addCustomerModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+        <div class="bg-white w-full max-w-2xl rounded-3xl p-8">
+
+            <div class="flex items-center justify-between mb-6">
+
+                <h2 class="text-2xl font-bold text-gray-900">
+                    Thêm khách hàng
+                </h2>
+
+                <button onclick="closeAddCustomerModal()" class="text-gray-400 hover:text-red-500 text-2xl">
+
+                    <i class="fas fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <input id="customerName" type="text" placeholder="Tên khách hàng"
+                    class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                <input id="customerEmail" type="email" placeholder="Email"
+                    class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                <input id="customerPhone" type="text" placeholder="Số điện thoại"
+                    class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                <input id="customerDate" type="date" class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+            </div>
+
+            <button onclick="saveCustomer()" class="mt-6 w-full bg-[#0d9488] hover:bg-[#0f766e] 
+            text-white font-bold py-3 rounded-xl">
+
+                Lưu khách hàng
+
+            </button>
+
+        </div>
+
+    </div>
+    <div id="editCustomerModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+        <div class="bg-white w-full max-w-2xl rounded-3xl p-8">
+
+            <div class="flex items-center justify-between mb-6">
+
+                <h2 class="text-2xl font-bold text-gray-900">
+                    Chỉnh sửa khách hàng
+                </h2>
+
+                <button onclick="closeEditCustomerModal()" class="text-gray-400 hover:text-red-500 text-2xl">
+
+                    <i class="fas fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <input id="editCustomerName" type="text"
+                    class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                <input id="editCustomerEmail" type="email"
+                    class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                <input id="editCustomerPhone" type="text"
+                    class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+
+                <select id="editCustomerStatus" class="border border-gray-200 rounded-xl px-4 py-3 outline-none">
+                    <option value="1">
+                        Hoạt động
+                    </option>
+
+                    <option value="0">
+                        Tạm khóa
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button onclick="saveEditCustomer()" class="mt-6 w-full bg-[#0d9488] text-white py-3 rounded-xl font-bold">
+
+                Lưu thay đổi
+
+            </button>
+
+        </div>
+
+    </div>
+</body>
+<script>
+
+const API_URL =
+"https://backe.thientammedical.io.vn/api/admin/customers";
+
+let currentCustomerId = null;
+
+loadCustomers();
+
+
+
+async function loadCustomers() {
+
+    const response =
+    await fetch(API_URL + "/danh_sach.php");
+
+    const result =
+    await response.json();
+
+    const tbody =
+    document.getElementById("customerTableBody");
+
+    tbody.innerHTML = "";
+
+    result.data.forEach(item => {
+
+        tbody.innerHTML += `
+
+<tr
+class="customer-row hover:bg-gray-50/50 transition"
+data-status="${item.trang_thai}">
+
+<td class="px-6 py-4">
+
+<div class="flex items-center gap-3">
+
+<div class="w-9 h-9 rounded-full
+bg-[#0d9488]/10
+text-[#0d9488]
+flex items-center justify-center
+font-bold text-sm uppercase">
+
+${item.ho_ten.charAt(0)}
+
+</div>
+
+<div class="text-sm font-bold text-gray-900">
+
+${item.ho_ten}
+
+</div>
+
+</div>
+
+</td>
+
+<td class="px-6 py-4 text-sm text-gray-500">
+${item.email}
+</td>
+
+<td class="px-6 py-4 text-sm text-gray-500">
+${item.so_dien_thoai ?? ""}
+</td>
+
+<td class="px-6 py-4 text-sm text-gray-500">
+${item.ngay_tao}
+</td>
+
+<td class="px-6 py-4 text-center text-sm font-bold text-gray-900">
+0
+</td>
+
+<td class="px-6 py-4 text-right text-sm font-bold text-[#0d9488]">
+0 ₫
+</td>
+
+<td class="px-6 py-4 text-center">
+
+<span class="
+${item.trang_thai == 1
+? 'badge-active'
+: 'badge-locked'}
+
+text-[10px]
+font-bold
+px-2.5
+py-1
+rounded-md
+uppercase
+tracking-wide">
+
+${item.trang_thai == 1
+? 'Hoạt động'
+: 'Tạm khóa'}
+
+</span>
+
+</td>
+
+<td class="px-6 py-4 text-right">
+
+<div class="flex justify-end gap-2">
+
+<button
+onclick='openEditCustomerModal(${JSON.stringify(item)})'
+class="w-9 h-9 rounded-lg bg-yellow-400
+text-white flex items-center justify-center">
+
+<i class="fas fa-pen-to-square text-sm"></i>
+
+</button>
+
+<button
+onclick="deleteCustomer(${item.id})"
+class="w-9 h-9 rounded-lg bg-red-500
+text-white flex items-center justify-center">
+
+<i class="fas fa-trash text-sm"></i>
+
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+`;
+    });
+
+    updateCustomerStatistics();
+
+    filterCustomers();
+}
+
+
+
+
+function openAddCustomerModal() {
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerEmail").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerDate").value = "";
+
+    document.getElementById("addCustomerModal")
+    .classList.remove("hidden");
+
+    document.getElementById("addCustomerModal")
+    .classList.add("flex");
+}
+
+
+
+function closeAddCustomerModal() {
+
+    document.getElementById("addCustomerModal")
+    .classList.add("hidden");
+
+    document.getElementById("addCustomerModal")
+    .classList.remove("flex");
+}
+
+
+
+
+async function saveCustomer() {
+
+    const ho_ten =
+    document.getElementById("customerName").value;
+
+    const email =
+    document.getElementById("customerEmail").value;
+
+    const so_dien_thoai =
+    document.getElementById("customerPhone").value;
+
+    if(
+        ho_ten.trim() === "" ||
+        email.trim() === ""
+    ) {
+
+        alert("Vui lòng nhập đầy đủ");
+
+        return;
+    }
+
+    const response =
+    await fetch(
+        API_URL + "/them.php",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+                ho_ten,
+                email,
+                so_dien_thoai
+            })
+        }
+    );
+
+    const result =
+    await response.json();
+
+    alert(result.message);
+
+    if(result.success) {
+
+        closeAddCustomerModal();
+
+        loadCustomers();
+    }
+}
+
+
+
+
+function openEditCustomerModal(item) {
+
+    currentCustomerId = item.id;
+
+    document.getElementById("editCustomerName").value =
+    item.ho_ten;
+
+    document.getElementById("editCustomerEmail").value =
+    item.email;
+
+    document.getElementById("editCustomerPhone").value =
+    item.so_dien_thoai;
+
+    document.getElementById("editCustomerStatus").value =
+    item.trang_thai;
+
+    document.getElementById("editCustomerModal")
+    .classList.remove("hidden");
+
+    document.getElementById("editCustomerModal")
+    .classList.add("flex");
+}
+
+
+
+
+function closeEditCustomerModal() {
+
+    document.getElementById("editCustomerModal")
+    .classList.add("hidden");
+
+    document.getElementById("editCustomerModal")
+    .classList.remove("flex");
+}
+
+
+
+
+async function saveEditCustomer() {
+
+    const ho_ten =
+    document.getElementById("editCustomerName").value;
+
+    const email =
+    document.getElementById("editCustomerEmail").value;
+
+    const so_dien_thoai =
+    document.getElementById("editCustomerPhone").value;
+
+    const trang_thai =
+    document.getElementById("editCustomerStatus").value;
+
+    const response =
+    await fetch(
+        API_URL + "/sua.php?id=" + currentCustomerId,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+                ho_ten,
+                email,
+                so_dien_thoai,
+                trang_thai
+            })
+        }
+    );
+
+    const result =
+    await response.json();
+
+    alert(result.message);
+
+    if(result.success) {
+
+        closeEditCustomerModal();
+
+        loadCustomers();
+    }
+}
+
+
+
+
+async function deleteCustomer(id) {
+
+    if(confirm("Bạn có chắc muốn xóa?")) {
+
+        const response =
+        await fetch(
+            API_URL + "/xoa.php?id=" + id
+        );
+
+        const result =
+        await response.json();
+
+        alert(result.message);
+
+        if(result.success) {
+
+            loadCustomers();
+        }
+    }
+}
+
+
+
+
+function filterCustomers() {
+
+    const keyword =
+    document.getElementById("searchCustomer")
+    .value
+    .toLowerCase();
+
+    const status =
+    document.getElementById("statusFilter").value;
+
+    const rows =
+    document.querySelectorAll(".customer-row");
+
+    rows.forEach(row => {
+
+        const text =
+        row.innerText.toLowerCase();
+
+        const rowStatus =
+        row.dataset.status;
+
+        const matchKeyword =
+        text.includes(keyword);
+
+        const matchStatus =
+        status === "all" ||
+        rowStatus === status;
+
+        if(matchKeyword && matchStatus) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+        }
+    });
+
+    updateCustomerStatistics();
+}
+
+
+
+
+document
+.getElementById("searchCustomer")
+.addEventListener("keyup", filterCustomers);
+
+
+
+
+function updateCustomerStatistics() {
+
+    const rows =
+    document.querySelectorAll(".customer-row");
+
+    let total = 0;
+    let active = 0;
+    let locked = 0;
+
+    rows.forEach(row => {
+
+        if(row.style.display !== "none") {
+
+            total++;
+
+            const status =
+            row.dataset.status;
+
+            if(status == 1) {
+
+                active++;
+
+            } else {
+
+                locked++;
+            }
+        }
+    });
+
+    document.getElementById("totalCustomers").innerText =
+    total;
+
+    document.getElementById("activeCustomers").innerText =
+    active;
+
+    document.getElementById("lockedCustomers").innerText =
+    locked;
+}
+
+</script>
+
+</html>

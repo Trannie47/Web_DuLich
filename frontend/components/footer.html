@@ -1,0 +1,179 @@
+<footer class="bg-[#111827] text-white pt-10 pb-4 border-t-4 border-[#0d9488]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-8 mb-8">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-[#0d9488] rounded-md flex items-center justify-center text-white">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <span class="text-2xl font-bold">StayHub</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">Nền tảng đặt phòng khách sạn và homestay hàng đầu Việt
+                    Nam. Kết nối du khách với những chỗ ở tuyệt vời.</p>
+                <div class="flex justify-start gap-10 mt-6 text-xl">
+                    <i class="fab fa-facebook-f hover:text-[#0d9488] cursor-pointer transition"></i>
+                    <i class="fab fa-instagram hover:text-[#0d9488] cursor-pointer transition"></i>
+                    <i class="fab fa-twitter hover:text-[#0d9488] cursor-pointer transition"></i>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-sm uppercase tracking-widest text-gray-500">Công ty</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-teal-400 transition">Về chúng tôi</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Tuyển dụng</a></li>
+                    <li><a href="pages/guest/blog.html" class="hover:text-teal-400 transition">Blog</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Báo chí</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-sm uppercase tracking-widest text-gray-500">Hỗ trợ</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-teal-400 transition">Trung tâm trợ giúp</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Liên hệ</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Chính sách hủy</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Câu hỏi thường gặp</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-sm uppercase tracking-widest text-gray-500">Chủ nhà</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="pages/owner/dashboard.html" class="hover:text-teal-400 transition">Trở thành chủ
+                            nhà</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Tài nguyên</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Diễn đàn</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Hướng dẫn</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2">
+                <h4 class=" font-bold mb-6 text-sm uppercase tracking-widest text-gray-500">Bản Đồ</h4>
+                <div id="map" class="w-full h-[250px] rounded-2xl overflow-hidden">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="footer-bottom">
+        <p> Lương Thị Huyền Trang _ Trần Hải Trí_CA1THỨ7</p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch("/asset/component/Footer/footer.html")
+                .then(response => {
+                    if (!response.ok) throw new Error("Network response was not ok");
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById("footer-container").innerHTML = data;
+                    loadLeafletScript(initLeafletMap);
+                    initBackToTopButton();
+                })
+                .catch(error => console.error("Error loading footer:", error));
+
+            // Khởi tạo chatbox sau khi DOM sẵn sàng
+            initChatboxToggle();
+        });
+
+        // 👉 Hàm tải Leaflet script (nếu chưa có)
+        function loadLeafletScript(callback) {
+            if (typeof L !== "undefined") {
+                callback();
+                return;
+            }
+            const script = document.createElement("script");
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+            script.onload = callback;
+            document.body.appendChild(script);
+        }
+
+        // 👉 Hàm khởi tạo bản đồ
+        function initLeafletMap() {
+            const mapContainer = document.getElementById("map");
+            if (!mapContainer) {
+                console.error("Không tìm thấy phần tử #map để hiển thị bản đồ.");
+                return;
+            }
+
+            const map = L.map("map").setView([10.7380025, 106.6752572], 15);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: "© OpenStreetMap contributors",
+            }).addTo(map);
+            L.marker([10.7380025, 106.6752572])
+                .addTo(map)
+                .bindPopup("StayHub")
+                .openPopup();
+        }
+
+        // 👉 Nút quay về đầu trang
+        function initBackToTopButton() {
+            const button = document.getElementById("backToTop");
+            if (!button) return;
+
+            window.addEventListener("scroll", () => {
+                button.style.display = window.scrollY > 300 ? "block" : "none";
+            });
+
+            button.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+        }
+
+        // 👉 Tích hợp Chatbase Chatbot
+        (function () {
+            if (!window.chatbase || window.chatbase("getState") !== "initialized") {
+                window.chatbase = (...args) => {
+                    window.chatbase.q = window.chatbase.q || [];
+                    window.chatbase.q.push(args);
+                };
+
+                window.chatbase = new Proxy(window.chatbase, {
+                    get(target, prop) {
+                        if (prop === "q") return target.q;
+                        return (...args) => target(prop, ...args);
+                    }
+                });
+            }
+
+            const loadChatbase = function () {
+                const script = document.createElement("script");
+                script.src = "https://www.chatbase.co/embed.min.js";
+                script.id = "uq5aassurwhaot1jqdjyy5054wvdip7c"; // Thay ID nếu cần
+                script.domain = "www.chatbase.co";
+                document.body.appendChild(script);
+            };
+
+            if (document.readyState === "complete") {
+                loadChatbase();
+            } else {
+                window.addEventListener("load", loadChatbase);
+            }
+        })();
+
+        // 👉 Hàm mở/đóng chatbox
+        function initChatboxToggle() {
+            const openBtn = document.getElementById("open_chatbox");
+            const chatbox = document.getElementById("chatbox");
+            const closeBtn = document.getElementById("close_chatbox");
+
+            if (!openBtn || !chatbox || !closeBtn) return;
+
+            openBtn.addEventListener("click", () => {
+                chatbox.style.display = "block";
+                openBtn.style.display = "none";
+            });
+
+            closeBtn.addEventListener("click", () => {
+                chatbox.style.display = "none";
+                openBtn.style.display = "block";
+            });
+        }
+
+    </script>
+
+
+</footer>

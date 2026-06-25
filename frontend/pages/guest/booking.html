@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt phòng ngay - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased font-['Inter']">
+
+    <div id="header"></div>
+
+    <section class="relative h-[400px] flex items-center justify-center bg-gray-900 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+            alt="Resort" class="absolute inset-0 w-full h-full object-cover opacity-50">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Đặt phòng ngay</h1>
+            <p class="text-lg md:text-xl text-gray-200">Khám phá hàng nghìn khách sạn, homestay, villa và resort trên
+                khắp Việt Nam</p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div
+            class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-8 -mt-16 relative z-20 flex flex-col md:flex-row gap-4 items-center">
+            <div class="flex-1 w-full relative">
+                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="text" placeholder="Tìm theo tên, địa điểm, loại chỗ ở..."
+                    class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-12 pr-4 py-3 outline-none focus:border-teal-500 transition text-sm font-medium">
+            </div>
+            <div class="flex gap-3 w-full md:w-auto">
+                <select
+                    class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-teal-500 transition text-sm font-medium text-gray-700 cursor-pointer w-full md:w-48">
+                    <option>Sắp xếp</option>
+                    <option>Giá thấp đến cao</option>
+                    <option>Giá cao đến thấp</option>
+                    <option>Đánh giá cao nhất</option>
+                    <option>Nhiều đánh giá nhất</option>
+                </select>
+                <button
+                    class="bg-gray-50 border border-gray-200 hover:bg-gray-100 text-gray-700 rounded-xl px-6 py-3 font-medium transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fas fa-sliders-h"></i> Bộ lọc
+                </button>
+            </div>
+        </div>
+
+        <div class="flex gap-3 mb-10 overflow-x-auto hide-scroll pb-2">
+            <button
+                class="category-tab active px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 whitespace-nowrap shadow-sm border border-transparent">
+                <i class="fas fa-th-large"></i> Tất cả
+            </button>
+            <button
+                class="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 whitespace-nowrap transition">
+                <i class="fas fa-hotel"></i> Khách sạn
+            </button>
+            <button
+                class="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 whitespace-nowrap transition">
+                <i class="fas fa-house-user"></i> Homestay
+            </button>
+            <button
+                class="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 whitespace-nowrap transition">
+                <i class="fas fa-home"></i> Villa
+            </button>
+            <button
+                class="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 whitespace-nowrap transition">
+                <i class="fas fa-umbrella-beach"></i> Resort
+            </button>
+            <button
+                class="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 whitespace-nowrap transition">
+                <i class="fas fa-city"></i> Căn hộ
+            </button>
+            <button
+                class="bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 whitespace-nowrap transition">
+                <i class="fas fa-tree"></i> Bungalow
+            </button>
+        </div>
+
+        <div class="mb-12">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">Địa điểm tiêu biểu</h3>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+
+                <!-- Đà Nẵng -->
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-2">
+                        <h4 class="font-bold text-lg">Đà Nẵng</h4>
+                        <p class="text-xs">450 chỗ ở</p>
+                    </div>
+                </div>
+
+                <!-- Hội An -->
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=400&q=80"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-2">
+                        <h4 class="font-bold text-lg">Hội An</h4>
+                        <p class="text-xs">320 chỗ ở</p>
+                    </div>
+                </div>
+
+                <!-- TP HCM -->
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=400&q=80"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-2">
+                        <h4 class="font-bold text-lg">TP. Hồ Chí Minh</h4>
+                        <p class="text-xs">680 chỗ ở</p>
+                    </div>
+                </div>
+
+                <!-- Đà Lạt -->
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-2">
+                        <h4 class="font-bold text-lg">Đà Lạt</h4>
+                        <p class="text-xs">280 chỗ ở</p>
+                    </div>
+                </div>
+
+                <!-- Phú Quốc -->
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=400&q=80"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-2">
+                        <h4 class="font-bold text-lg">Phú Quốc</h4>
+                        <p class="text-xs">210 chỗ ở</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- <div>
+            <div class="flex items-baseline gap-3 mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Tất cả chỗ ở</h2>
+                <span class="text-gray-500 text-sm font-medium">12 kết quả</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">- 15 %</div>
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Villa</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.9</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Villa Biển Đà Nẵng - View Toàn Cảnh</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Sơn Trà, Đà Nẵng</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">1.200.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">128 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 6 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Homestay</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.8</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Homestay Phố Cổ Hội An - Giữa Lòng Di Sản</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Phố Cổ, Hội An</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">650.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">256 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 4 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1c24240f38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">- 10 %</div>
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Căn hộ</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.7</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Penthouse Sài Gòn - Tầng Thượng Sang Trọng</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Quận 1, TP. Hồ Chí Minh</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">2.800.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">89 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 4 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Bungalow</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.9</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Bungalow Rừng Nhiệt Đới Đà Lạt</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Đà Lạt, Lâm Đồng</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">850.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">312 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 2 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">- 20 %</div>
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Resort</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.8</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Resort 5 Sao Phú Quốc - Bãi Biển Riêng</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Phú Quốc, Kiên Giang</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">3.500.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">167 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 8 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Căn hộ</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.6</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Căn Hộ View Biển Nha Trang</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Nha Trang, Khánh Hòa</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">950.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">203 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 4 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">- 12 %</div>
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Khách sạn</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.7</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Khách Sạn Boutique Quận Hoàn Kiếm</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Hoàn Kiếm, Hà Nội</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">1.100.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">189 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 2 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1588865198425-452336306eb4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Homestay</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.8</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Homestay Vườn Hoa Đà Lạt</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Đà Lạt, Lâm Đồng</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">550.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">421 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 3 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570213489059-0aac6626cade?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">- 18 %</div>
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Villa</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.9</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Villa Hồ Bơi Riêng Mũi Né</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Mũi Né, Bình Thuận</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">1.800.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">95 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 6 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c0d13c85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">- 8 %</div>
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Khách sạn</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.5</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Khách Sạn 4 Sao Trung Tâm Đà Nẵng</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Hải Châu, Đà Nẵng</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">850.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">567 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 2 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544124499-58912cbddaad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">- 15 %</div>
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Resort</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.8</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Resort Biển Hội An - Khu Nghỉ Dưỡng Cao Cấp</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Cửa Đại, Hội An</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">2.200.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">234 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 4 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-100 hover:text-red-500 transition drop-shadow-md"><i class="fas fa-heart text-xl"></i></button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Căn hộ</span>
+                            <span class="font-bold text-gray-800"><i class="fas fa-star text-yellow-400 mr-1 text-xs"></i> 4.6</span>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base leading-tight mb-2">Căn Hộ Cao Cấp Quận 7 Sài Gòn</h3>
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-[#0d9488]"></i> Quận 7, TP. Hồ Chí Minh</div>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">1.500.000 đ <span class="text-xs text-gray-400 font-normal">/đêm</span></div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400 mb-0.5">145 đánh giá</div>
+                                    <div class="text-[10px] text-gray-500 font-bold bg-gray-100 px-2 py-1 rounded"><i class="fas fa-user-friends mr-1"></i> Tối đa 4 khách</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-[#0d9488] text-white font-bold py-2.5 rounded-xl hover:bg-teal-700 transition text-sm">Đặt phòng</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div> -->
+        <div>
+            <div class="flex items-baseline gap-3 mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Tất cả chỗ ở</h2>
+                <span class="text-gray-500 text-sm font-medium">12 kết quả</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7_RW_02hFepRdf63RiWnIflGZ1ieuPup5rw&s"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <div
+                            class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+                            - 15 %
+                        </div>
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Villa</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.9
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Villa Biển Đà Nẵng
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Sơn Trà, Đà Nẵng
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        1.200.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        128 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        6 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Homestay</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.8
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Homestay Hội An Vintage
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Hội An
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        650.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        256 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        4 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <div
+                            class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+                            - 10 %
+                        </div>
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Căn hộ</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.7
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Penthouse Sài Gòn
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Quận 1, TP.HCM
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        2.800.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        89 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        4 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Bungalow</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.9
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Bungalow Đà Lạt
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Đà Lạt
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        850.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        312 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        2 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505692952047-1a78307da8f2?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <div
+                            class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+                            - 18 %
+                        </div>
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Resort</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.9
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Resort Ven Biển Quy Nhơn
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Quy Nhơn, Bình Định
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        2.400.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        176 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        5 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Cabin</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.8
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Cabin Gỗ Sapa Mountain
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Sa Pa, Lào Cai
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        780.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        214 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        3 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <div
+                            class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+                            - 12 %
+                        </div>
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Khách sạn</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.7
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Khách Sạn Sky View Cần Thơ
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Ninh Kiều, Cần Thơ
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        990.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        342 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        2 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1464890100898-a385f744067f?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Villa</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                5.0
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Villa Nghỉ Dưỡng Hồ Tuyền Lâm
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Đà Lạt, Lâm Đồng
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        3.100.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        98 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        8 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <div
+                            class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+                            - 14 %
+                        </div>
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Homestay</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.8
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Homestay Riverside Huế
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Huế, Thừa Thiên Huế
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        720.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        267 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        3 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Căn hộ</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.7
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Căn Hộ Luxury Hải Phòng
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Hải Phòng
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        1.350.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        193 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        4 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <div
+                            class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+                            - 9 %
+                        </div>
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Villa</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                5.0
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Villa Sunset Vũng Tàu
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Vũng Tàu
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        2.950.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        81 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        7 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=600&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="text-gray-500 font-medium">Resort</span>
+
+                            <span class="font-bold text-gray-800">
+                                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                4.9
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-gray-900 text-base mb-2">
+                            Resort Núi Rừng Mộc Châu
+                        </h3>
+
+                        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+                            Mộc Châu, Sơn La
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-end mb-4">
+
+                                <div>
+                                    <div class="text-lg font-bold text-[#0d9488]">
+                                        1.680.000 đ
+                                    </div>
+
+                                    <div class="text-xs text-gray-400">/đêm</div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-[10px] text-gray-400">
+                                        152 đánh giá
+                                    </div>
+
+                                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                                        <i class="fas fa-user-friends mr-1"></i>
+                                        5 khách
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                                Đặt phòng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+    <div class="relative h-48 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=600&q=80"
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+            - 11 %
+        </div>
+
+        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+            <i class="fas fa-heart text-xl"></i>
+        </button>
+    </div>
+
+    <div class="p-4 flex flex-col flex-1">
+
+        <div class="flex justify-between items-center mb-1 text-sm">
+            <span class="text-gray-500 font-medium">Khách sạn</span>
+
+            <span class="font-bold text-gray-800">
+                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                4.6
+            </span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 text-base mb-2">
+            Khách Sạn Central Huế
+        </h3>
+
+        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+            TP. Huế
+        </div>
+
+        <div class="mt-auto">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="text-lg font-bold text-[#0d9488]">
+                        920.000 đ
+                    </div>
+
+                    <div class="text-xs text-gray-400">/đêm</div>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-[10px] text-gray-400">
+                        231 đánh giá
+                    </div>
+
+                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                        <i class="fas fa-user-friends mr-1"></i>
+                        2 khách
+                    </div>
+                </div>
+            </div>
+
+            <button
+                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                Đặt phòng
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+    <div class="relative h-48 overflow-hidden">
+        <img src="https://pix10.agoda.net/hotelImages/32360736/0/b16e0e35f047ddc4106391c7427b84a6.jpg?ce=0&s=414x232&ar=16x9"
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+            <i class="fas fa-heart text-xl"></i>
+        </button>
+    </div>
+
+    <div class="p-4 flex flex-col flex-1">
+
+        <div class="flex justify-between items-center mb-1 text-sm">
+            <span class="text-gray-500 font-medium">Căn hộ</span>
+
+            <span class="font-bold text-gray-800">
+                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                4.8
+            </span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 text-base mb-2">
+            Căn Hộ Biển Tuy Hòa
+        </h3>
+
+        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+            Tuy Hòa, Phú Yên
+        </div>
+
+        <div class="mt-auto">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="text-lg font-bold text-[#0d9488]">
+                        1.150.000 đ
+                    </div>
+
+                    <div class="text-xs text-gray-400">/đêm</div>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-[10px] text-gray-400">
+                        174 đánh giá
+                    </div>
+
+                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                        <i class="fas fa-user-friends mr-1"></i>
+                        4 khách
+                    </div>
+                </div>
+            </div>
+
+            <button
+                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                Đặt phòng
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+    <div class="relative h-48 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=600&q=80"
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+        <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+            - 20 %
+        </div>
+
+        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+            <i class="fas fa-heart text-xl"></i>
+        </button>
+    </div>
+
+    <div class="p-4 flex flex-col flex-1">
+
+        <div class="flex justify-between items-center mb-1 text-sm">
+            <span class="text-gray-500 font-medium">Villa</span>
+
+            <span class="font-bold text-gray-800">
+                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                5.0
+            </span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 text-base mb-2">
+            Villa Hồ Bơi Phan Thiết
+        </h3>
+
+        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+            Phan Thiết, Bình Thuận
+        </div>
+
+        <div class="mt-auto">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="text-lg font-bold text-[#0d9488]">
+                        3.250.000 đ
+                    </div>
+
+                    <div class="text-xs text-gray-400">/đêm</div>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-[10px] text-gray-400">
+                        93 đánh giá
+                    </div>
+
+                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                        <i class="fas fa-user-friends mr-1"></i>
+                        8 khách
+                    </div>
+                </div>
+            </div>
+
+            <button
+                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                Đặt phòng
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-hover group flex flex-col">
+    <div class="relative h-48 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition">
+            <i class="fas fa-heart text-xl"></i>
+        </button>
+    </div>
+
+    <div class="p-4 flex flex-col flex-1">
+
+        <div class="flex justify-between items-center mb-1 text-sm">
+            <span class="text-gray-500 font-medium">Homestay</span>
+
+            <span class="font-bold text-gray-800">
+                <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                4.9
+            </span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 text-base mb-2">
+            Homestay Green Garden Hà Giang
+        </h3>
+
+        <div class="text-gray-500 text-xs mb-3 flex items-center gap-1">
+            <i class="fas fa-map-marker-alt text-[#0d9488]"></i>
+            Hà Giang
+        </div>
+
+        <div class="mt-auto">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="text-lg font-bold text-[#0d9488]">
+                        680.000 đ
+                    </div>
+
+                    <div class="text-xs text-gray-400">/đêm</div>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-[10px] text-gray-400">
+                        312 đánh giá
+                    </div>
+
+                    <div class="text-[10px] bg-gray-100 px-2 py-1 rounded mt-1">
+                        <i class="fas fa-user-friends mr-1"></i>
+                        3 khách
+                    </div>
+                </div>
+            </div>
+
+            <button
+                class="w-full bg-[#0d9488] text-white py-2.5 rounded-xl hover:bg-teal-700 transition text-sm font-bold">
+                Đặt phòng
+            </button>
+        </div>
+    </div>
+</div>
+
+
+            </div>
+
+        </div>
+    </main>
+
+    <div class="bg-gray-50 pt-16 mt-8">
+        <div id="footer"></div>
+    </div>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>
+        function initNavbar() {
+            const btn = document.getElementById("menu-btn");
+            const menu = document.getElementById("mobile-menu");
+
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    menu.classList.toggle("hidden");
+                });
+            }
+        }
+
+        fetch("../../components/header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+                initNavbar();
+                auth.updateNavBar();
+            });
+
+        fetch("../../components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+                loadLeafletScript(initLeafletMap);
+            });
+
+        function loadLeafletScript(callback) {
+
+            if (typeof L !== "undefined") {
+                callback();
+                return;
+            }
+
+            const script = document.createElement("script");
+
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+
+            script.onload = callback;
+
+            document.body.appendChild(script);
+        }
+
+
+        // Init Map
+        function initLeafletMap() {
+
+            const mapContainer = document.getElementById("map");
+
+            if (!mapContainer) return;
+
+            const map = L.map("map").setView([10.7380025, 106.6752572], 15);
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: "© OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+            L.marker([10.7380025, 106.6752572])
+                .addTo(map)
+                .bindPopup("StayHub")
+                .openPopup();
+
+        }
+
+        async function loadSelectedAccommodation() {
+            const params = new URLSearchParams(window.location.search);
+            const choOId = params.get('cho_o_id');
+            const section = document.getElementById('selected-accommodation-section');
+            const content = document.getElementById('selected-accommodation-content');
+
+            if (!choOId || !section || !content) {
+                return;
+            }
+
+            section.classList.remove('hidden');
+
+            try {
+                const response = await fetch(`${API_ENDPOINTS.chi_tiet_cho_o}?id=${encodeURIComponent(choOId)}`, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success || !result.data) {
+                    throw new Error(result.message || 'Không thể tải thông tin chỗ ở.');
+                }
+
+                const choO = result.data;
+                const weekdayPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(choO.gia_ngay_thuong || 0);
+                const weekendPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(choO.gia_cuoi_tuan || 0);
+
+                section.querySelector('h2').textContent = choO.ten_cho_o || 'Chỗ ở đã chọn';
+                content.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-[280px,1fr] gap-6 items-start">
+                        <img src="${choO.anh_bia || 'https://via.placeholder.com/600x400'}" alt="Ảnh chỗ ở" class="w-full h-64 rounded-2xl object-cover">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="btn rounded-full px-3 py-1 text-xs font-semibold bg-teal-50 text-teal-700">${choO.loai_cho_o || 'Chỗ ở'}</span>
+                                <span class="rounded-full px-3 py-1 text-xs font-semibold bg-gray-100 text-gray-600">${choO.trang_thai || 'san_sang'}</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-1"><i class="fas fa-map-marker-alt text-teal-600 mr-2"></i>${choO.dia_chi || ''}${choO.thanh_pho ? `, ${choO.thanh_pho}` : ''}</p>
+                            <p class="text-sm text-gray-600 mb-4">${choO.mo_ta || 'Thông tin chi tiết về chỗ ở sẽ hiển thị tại đây.'}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                                <div class="rounded-xl bg-gray-50 p-4">
+                                    <div class="text-xs uppercase tracking-wide text-gray-400 mb-1">Giá ngày thường</div>
+                                    <div class="font-bold text-teal-700">${weekdayPrice}</div>
+                                </div>
+                                <div class="rounded-xl bg-gray-50 p-4">
+                                    <div class="text-xs uppercase tracking-wide text-gray-400 mb-1">Giá cuối tuần</div>
+                                    <div class="font-bold text-teal-700">${weekendPrice}</div>
+                                </div>
+                                <div class="rounded-xl bg-gray-50 p-4">
+                                    <div class="text-xs uppercase tracking-wide text-gray-400 mb-1">Sức chứa tối đa</div>
+                                    <div class="font-semibold text-gray-900">${choO.suc_chua_toi_da || 0} khách</div>
+                                </div>
+                                <div class="rounded-xl bg-gray-50 p-4">
+                                    <div class="text-xs uppercase tracking-wide text-gray-400 mb-1">Tối thiểu</div>
+                                    <div class="font-semibold text-gray-900">${choO.so_dem_toi_thieu || 0} đêm</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#all-stays" class="btn btn-primary inline-flex items-center justify-center bg-teal-600 text-white font-semibold px-5 py-3 rounded-xl hover:bg-teal-700 transition">
+                                    Chọn phòng này
+                                </a>
+                                <a href="/Project_NMWebUD/frontend/pages/guest/dashboard.html" class="btn inline-flex items-center justify-center border border-teal-200 text-teal-700 font-semibold px-5 py-3 rounded-xl hover:bg-teal-50 transition">
+                                    Quay lại dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                content.innerHTML = `<p class="text-red-500 text-sm">${error.message || 'Lỗi tải thông tin chỗ ở.'}</p>`;
+            }
+        }
+
+        loadSelectedAccommodation();
+
+        
+    </script>
+    <button id="backToTop"
+class="fixed bottom-6 right-6 w-12 h-12 rounded-full 
+bg-[#0d9488] text-white shadow-xl hidden 
+items-center justify-center hover:scale-110 
+transition duration-300 z-50">
+
+    <i class="fas fa-arrow-up"></i>
+
+</button>
+<script>
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const backToTopBtn =
+    document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 400) {
+
+            backToTopBtn.classList.remove("hidden");
+            backToTopBtn.classList.add("flex");
+
+        }
+
+        else {
+
+            backToTopBtn.classList.add("hidden");
+            backToTopBtn.classList.remove("flex");
+
+        }
+
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

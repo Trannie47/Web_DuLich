@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm phòng - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased font-['Inter']">
+    <div id="header"></div>
+
+    <section class="bg-gradient-to-r from-teal-600 to-emerald-500 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <h1 class="text-4xl font-extrabold mb-3">Tìm phòng mới</h1>
+            <p class="text-teal-50 max-w-2xl">Tìm nhanh chỗ ở theo thành phố, thời gian và số khách. Khi bấm đặt phòng, hệ thống sẽ kiểm tra đăng nhập trước khi chuyển tiếp.</p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8 -mt-8 relative z-10">
+            <form id="search-form" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label for="thanh_pho" class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Thành phố</label>
+                    <input id="thanh_pho" name="thanh_pho" type="text" placeholder="Đà Nẵng, Hội An..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-teal-500 transition text-sm">
+                </div>
+                <div>
+                    <label for="ngay_nhan" class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Ngày nhận</label>
+                    <input id="ngay_nhan" name="ngay_nhan" type="date" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-teal-500 transition text-sm">
+                </div>
+                <div>
+                    <label for="ngay_tra" class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Ngày trả</label>
+                    <input id="ngay_tra" name="ngay_tra" type="date" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-teal-500 transition text-sm">
+                </div>
+                <div>
+                    <label for="so_khach" class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Số khách</label>
+                    <div class="flex gap-3">
+                        <input id="so_khach" name="so_khach" type="number" min="1" value="1" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-teal-500 transition text-sm">
+                        <button type="submit" class="btn btn-primary bg-teal-600 hover:bg-teal-700 text-white font-semibold px-5 py-3 rounded-xl transition whitespace-nowrap">
+                            Tìm phòng
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Kết quả tìm kiếm</h2>
+                    <p id="search-summary" class="text-sm text-gray-500 mt-1">Đang tải danh sách chỗ ở...</p>
+                </div>
+            </div>
+
+            <div id="search-results" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 text-gray-500">Đang tải dữ liệu...</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bg-gray-50 pt-16 mt-8">
+        <div id="footer"></div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>
+        function initNavbar() {
+            const btn = document.getElementById('menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            if (btn && menu) {
+                btn.addEventListener('click', function () {
+                    menu.classList.toggle('hidden');
+                });
+            }
+        }
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value || 0);
+        }
+
+        async function loadResults() {
+            const form = document.getElementById('search-form');
+            const summary = document.getElementById('search-summary');
+            const results = document.getElementById('search-results');
+            const params = new URLSearchParams(new FormData(form));
+
+            results.innerHTML = '<div class="bg-white rounded-2xl border border-gray-100 p-6 text-gray-500">Đang tìm kiếm...</div>';
+
+            try {
+                const response = await fetch(`${API_ENDPOINTS.tim_kiem_cho_o}?${params.toString()}`, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Không thể tải kết quả tìm kiếm.');
+                }
+
+                const items = Array.isArray(result.data) ? result.data : [];
+                summary.textContent = `Tìm thấy ${items.length} chỗ ở phù hợp.`;
+
+                if (items.length === 0) {
+                    results.innerHTML = '<div class="bg-white rounded-2xl border border-gray-100 p-6 text-gray-500">Không tìm thấy chỗ ở phù hợp với điều kiện hiện tại.</div>';
+                    return;
+                }
+
+                results.innerHTML = items.map(function (item) {
+                    return `
+                        <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm flex flex-col">
+                            <img src="${item.anh_bia || 'https://via.placeholder.com/640x400'}" alt="Ảnh chỗ ở" class="w-full h-52 object-cover">
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="flex items-center justify-between gap-3 mb-2">
+                                    <span class="rounded-full bg-teal-50 text-teal-700 text-xs font-semibold px-3 py-1">${item.loai_cho_o || 'Chỗ ở'}</span>
+                                    <span class="text-xs text-gray-500">Tối đa ${item.suc_chua_toi_da || 0} khách</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-2">${item.ten_cho_o || 'Chỗ ở'}</h3>
+                                <p class="text-sm text-gray-500 mb-3"><i class="fas fa-map-marker-alt text-teal-600 mr-2"></i>${item.dia_chi || ''}${item.thanh_pho ? `, ${item.thanh_pho}` : ''}</p>
+                                <div class="mt-auto flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="text-xs text-gray-400 mb-1">Giá từ</div>
+                                        <div class="text-xl font-bold text-teal-700">${formatCurrency(item.gia_ngay_thuong)}</div>
+                                    </div>
+                                    <button type="button" class="btn btn-primary bg-teal-600 hover:bg-teal-700 text-white font-semibold px-4 py-2.5 rounded-xl transition" data-booking-action="book" data-cho-id="${item.id}">
+                                        Đặt phòng
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } catch (error) {
+                summary.textContent = 'Không thể tải kết quả tìm kiếm.';
+                results.innerHTML = `<div class="bg-white rounded-2xl border border-red-100 p-6 text-red-500">${error.message || 'Lỗi tải dữ liệu.'}</div>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            auth.bindBookingButtons(document);
+
+            fetch('../../components/header.html')
+                .then(function (res) { return res.text(); })
+                .then(function (data) {
+                    document.getElementById('header').innerHTML = data;
+                    initNavbar();
+                    auth.updateNavBar();
+                });
+
+            fetch('../../components/footer.html')
+                .then(function (res) { return res.text(); })
+                .then(function (data) {
+                    document.getElementById('footer').innerHTML = data;
+                });
+
+            document.getElementById('search-form').addEventListener('submit', function (event) {
+                event.preventDefault();
+                loadResults();
+            });
+
+            loadResults();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt phòng ngay - StayHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased font-['Inter']">
+
+    <div id="header"></div>
+
+    <section class="bg-[#f0fcf9] py-16 text-center px-4">
+        <div
+            class="inline-block bg-teal-100 text-[#0d9488] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+            Blog & Báo chí
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-[#1e293b] mb-4 tracking-tight">Câu chuyện, mẹo và tin tức từ
+            StayHub</h1>
+        <p class="text-gray-500 text-base md:text-lg max-w-2xl mx-auto">Khám phá những bài viết hữu ích về du lịch, kinh
+            nghiệm chủ nhà và cập nhật mới nhất từ cộng đồng StayHub.</p>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <div
+            class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row mb-12 card-hover cursor-pointer">
+            <div class="md:w-[55%] h-64 md:h-[420px] overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                    alt="Resort" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+            </div>
+            <div class="md:w-[45%] p-8 md:p-12 flex flex-col justify-center">
+                <div
+                    class="inline-block bg-teal-50 text-[#0d9488] text-[10px] font-bold px-3 py-1.5 rounded-md uppercase tracking-wide mb-4 w-max">
+                    Khám phá</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight">Top 10 Homestay View Biển
+                    Đẹp Nhất Việt Nam 2026</h2>
+                <p class="text-gray-500 mb-6 line-clamp-3">Khám phá những homestay ven biển với tầm nhìn tuyệt đẹp, từ
+                    Phú Quốc đến Nha Trang, mang đến trải nghiệm nghỉ dưỡng không thể quên.</p>
+                <div class="flex items-center gap-3 mb-8">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        class="w-10 h-10 rounded-full object-cover border border-gray-200">
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-900">Nguyễn Minh Anh</h4>
+                        <p class="text-xs text-gray-500">2026-04-20 • 8 phút đọc</p>
+                    </div>
+                </div>
+                <div>
+                    <button
+                        class="bg-[#0d9488] hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-lg transition shadow-md">Đọc
+                        bài viết</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-3 mb-10 overflow-x-auto hide-scroll pb-2">
+            <button
+                class="bg-[#0d9488] text-white px-5 py-2 rounded-full text-sm font-medium shadow-sm whitespace-nowrap">Tất
+                cả</button>
+            <button
+                class="bg-gray-50 text-gray-600 border border-gray-100 hover:bg-gray-100 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap">Khám
+                phá</button>
+            <button
+                class="bg-gray-50 text-gray-600 border border-gray-100 hover:bg-gray-100 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap">Chủ
+                nhà</button>
+            <button
+                class="bg-gray-50 text-gray-600 border border-gray-100 hover:bg-gray-100 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap">Du
+                lịch</button>
+            <button
+                class="bg-gray-50 text-gray-600 border border-gray-100 hover:bg-gray-100 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap">Tin
+                tức</button>
+            <button
+                class="bg-gray-50 text-gray-600 border border-gray-100 hover:bg-gray-100 px-5 py-2 rounded-full text-sm font-medium transition whitespace-nowrap">Ẩm
+                thực</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm card-hover cursor-pointer flex flex-col">
+                <div class="h-56 overflow-hidden bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Interior" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div
+                        class="inline-block bg-gray-100 text-gray-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide mb-3 w-max">
+                        Chủ nhà</div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2 leading-snug line-clamp-2">Cách Tăng Thu Nhập Từ
+                        Homestay: Bí Quyết Từ Các Chủ Nhà Thành...</h3>
+                    <p class="text-sm text-gray-500 mb-5 line-clamp-2 flex-1">Học hỏi từ những chủ nhà có doanh thu 50
+                        triệu/tháng. Từ trang trí phòng đến...</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                            class="w-8 h-8 rounded-full object-cover">
+                        <div class="text-xs text-gray-500">
+                            <span class="font-bold text-gray-800">Trần Văn Hùng</span> • 12 phút đọc
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm card-hover cursor-pointer flex flex-col">
+                <div class="h-56 overflow-hidden bg-gray-100">
+                    <img src="https://pystravel.vn/_next/image?url=https%3A%2F%2Fbooking.pystravel.vn%2Fuploads%2Fposts%2Favatar%2F1743617908.jpg&w=3840&q=75"
+                        alt="Hoi An" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div
+                        class="inline-block bg-gray-100 text-gray-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide mb-3 w-max">
+                        Du lịch</div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2 leading-snug line-clamp-2">Hội An: Hướng Dẫn Du Lịch
+                        Từ A-Z Cho Người Đi Lần Đầu</h3>
+                    <p class="text-sm text-gray-500 mb-5 line-clamp-2 flex-1">Phố cổ Hội An - di sản UNESCO với đèn lồng
+                        rực rỡ, ẩm thực độc đáo và những...</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                            class="w-8 h-8 rounded-full object-cover">
+                        <div class="text-xs text-gray-500">
+                            <span class="font-bold text-gray-800">Lê Thị Hương</span> • 15 phút đọc
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm card-hover cursor-pointer flex flex-col">
+                <div class="h-56 overflow-hidden bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Tech" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div
+                        class="inline-block bg-gray-100 text-gray-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide mb-3 w-max">
+                        Tin tức</div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2 leading-snug line-clamp-2">StayHub Ra Mắt Tính Năng
+                        Đặt Phòng Thông Minh Mới</h3>
+                    <p class="text-sm text-gray-500 mb-5 line-clamp-2 flex-1">Tính năng AI gợi ý phòng dựa trên sở
+                        thích, lịch sử du lịch và ngân sách của...</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                            class="w-8 h-8 rounded-full object-cover">
+                        <div class="text-xs text-gray-500">
+                            <span class="font-bold text-gray-800">Phạm Quốc Bảo</span> • 5 phút đọc
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm card-hover cursor-pointer flex flex-col">
+                <div class="h-56 overflow-hidden bg-gray-100">
+                    <img src="https://ohanatravel.vn/uploads/news/an-sap-da-nang-kham-pha-ban-do-am-thuc-voi-hon-13-mon-ngon-nuc-tieng-khong-the-bo-lo/680970f4937ef.jpg"
+                        alt="Food" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div
+                        class="inline-block bg-gray-100 text-gray-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide mb-3 w-max">
+                        Ẩm thực</div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2 leading-snug line-clamp-2">5 Món Ăn Đường Phố Phải
+                        Thử Khi Đến Đà Nẵng</h3>
+                    <p class="text-sm text-gray-500 mb-5 line-clamp-2 flex-1">Từ mì Quảng đậm đà đến bánh tráng cuốn
+                        thịt heo tươi ngon. Khám phá ẩm thực...</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                            class="w-8 h-8 rounded-full object-cover">
+                        <div class="text-xs text-gray-500">
+                            <span class="font-bold text-gray-800">Hoàng Thị Mai</span> • 6 phút đọc
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm card-hover cursor-pointer flex flex-col">
+                <div class="h-56 overflow-hidden bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Nature" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div
+                        class="inline-block bg-gray-100 text-gray-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide mb-3 w-max">
+                        Du lịch</div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2 leading-snug line-clamp-2">Đà Lạt Mùa Hoa Dã Quỳ:
+                        Lịch Trình 3 Ngày Hoàn Hảo</h3>
+                    <p class="text-sm text-gray-500 mb-5 line-clamp-2 flex-1">Tháng 10-11, Đà Lạt khoác lên mình tấm áo
+                        vàng rực rỡ của hoa dã quỳ. Lịch trìn...</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                        <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                            class="w-8 h-8 rounded-full object-cover">
+                        <div class="text-xs text-gray-500">
+                            <span class="font-bold text-gray-800">Vũ Đức Thịnh</span> • 10 phút đọc
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm card-hover cursor-pointer flex flex-col">
+
+                <div class="h-56 overflow-hidden bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"
+                        alt="Beach" class="w-full h-full object-cover">
+                </div>
+
+                <div class="p-6 flex flex-col flex-1">
+
+                    <div
+                        class="inline-block bg-cyan-50 text-cyan-600 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide mb-3 w-max">
+                        Khám phá
+                    </div>
+
+                    <h3 class="font-bold text-lg text-gray-900 mb-2 leading-snug line-clamp-2">
+                        Top 6 Bãi Biển Đẹp Nhất Việt Nam Cho Kỳ Nghỉ Mùa Hè
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mb-5 line-clamp-2 flex-1">
+                        Tận hưởng làn nước trong xanh cùng những resort ven biển tuyệt đẹp từ Phú Quốc đến Nha Trang...
+                    </p>
+
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                            class="w-8 h-8 rounded-full object-cover">
+
+                        <div class="text-xs text-gray-500">
+                            <span class="font-bold text-gray-800">
+                                Trần Gia Hân
+                            </span>
+                            • 7 phút đọc
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mb-8">
+            <div class="grid grid-cols-1 gap-4">
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-sm hover:shadow-md transition cursor-pointer">
+                    <div class="w-36 shrink-0">
+                        <span class="text-[#0d9488] font-bold text-lg font-serif">VnExpress</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">StayHub Đạt 1 Triệu Đặt Phòng Trong Quý 1/2026
+                        </h4>
+                        <p class="text-sm text-gray-500">Nền tảng đặt phòng StayHub công bố đạt cột mốc 1 triệu đặt
+                            phòng trong quý đầu tiên của năm 2026...</p>
+                    </div>
+                    <div class="shrink-0 text-sm text-gray-400 font-medium">
+                        2026-04-25
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-sm hover:shadow-md transition cursor-pointer">
+                    <div class="w-36 shrink-0">
+                        <span class="text-[#0d9488] font-bold text-lg font-serif">TechCrunch</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">StayHub Nhận Đầu Tư 5 Triệu USD Từ Quỹ Đầu Tư
+                            Hàn Quốc</h4>
+                        <p class="text-sm text-gray-500">Vòng gọi vốn Series A đánh dấu bước phát triển mới của StayHub
+                            trong thị trường du lịch Việt Nam...</p>
+                    </div>
+                    <div class="shrink-0 text-sm text-gray-400 font-medium">
+                        2026-03-15
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-sm hover:shadow-md transition cursor-pointer">
+                    <div class="w-36 shrink-0">
+                        <span class="text-[#0d9488] font-bold text-lg font-serif">Forbes Vietnam</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">StayHub Được Vinh Danh Startup Du Lịch Xuất Sắc
+                            2026</h4>
+                        <p class="text-sm text-gray-500">Giải thưởng được trao tại Lễ trao giải Vietnam Startup Awards
+                            2026 với sự ghi nhận về mô hình kinh doanh bền vững...</p>
+                    </div>
+                    <div class="shrink-0 text-sm text-gray-400 font-medium">
+                        2026-02-20
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-sm hover:shadow-md transition cursor-pointer">
+
+                    <div class="w-36 shrink-0">
+                        <span class="text-purple-500 font-bold text-lg font-serif">
+                            VietnamNet
+                        </span>
+                    </div>
+
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">
+                            Đà Lạt Trở Thành Điểm Đến Được Giới Trẻ Yêu Thích Nhất 2026
+                        </h4>
+
+                        <p class="text-sm text-gray-500">
+                            Với khí hậu mát mẻ cùng nhiều homestay độc đáo, Đà Lạt tiếp tục là lựa chọn hàng đầu của
+                            khách du lịch trẻ...
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 text-sm text-gray-400 font-medium">
+                        2026-04-12
+                    </div>
+
+                </div>
+                <div
+                    class="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-sm hover:shadow-md transition cursor-pointer">
+
+                    <div class="w-36 shrink-0">
+                        <span class="text-blue-500 font-bold text-lg font-serif">
+                            CafeBiz
+                        </span>
+                    </div>
+
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">
+                            Thị Trường Homestay Việt Nam Tăng Trưởng Kỷ Lục Sau Đại Dịch
+                        </h4>
+
+                        <p class="text-sm text-gray-500">
+                            Các mô hình lưu trú trải nghiệm như villa, bungalow và homestay đang thu hút lượng lớn khách
+                            nội địa...
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 text-sm text-gray-400 font-medium">
+                        2026-03-28
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+    </main>
+
+    <div class="bg-gray-50 pt-16 mt-8">
+        <div id="footer"></div>
+    </div>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>
+        function initNavbar() {
+            const btn = document.getElementById("menu-btn");
+            const menu = document.getElementById("mobile-menu");
+
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    menu.classList.toggle("hidden");
+                });
+            }
+        }
+
+        fetch("../../components/header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+                initNavbar();
+                auth.updateNavBar();
+            });
+
+        fetch("../../components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+                loadLeafletScript(initLeafletMap);
+            });
+
+        function loadLeafletScript(callback) {
+
+            if (typeof L !== "undefined") {
+                callback();
+                return;
+            }
+
+            const script = document.createElement("script");
+
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+
+            script.onload = callback;
+
+            document.body.appendChild(script);
+        }
+
+
+        // Init Map
+        function initLeafletMap() {
+
+            const mapContainer = document.getElementById("map");
+
+            if (!mapContainer) return;
+
+            const map = L.map("map").setView([10.7380025, 106.6752572], 15);
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: "© OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+            L.marker([10.7380025, 106.6752572])
+                .addTo(map)
+                .bindPopup("StayHub")
+                .openPopup();
+
+        }
+
+    </script>
+</body>
+
+</html>
